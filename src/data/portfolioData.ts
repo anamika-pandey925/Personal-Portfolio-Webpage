@@ -367,6 +367,34 @@ export const portfolioData = {
       ]
     },
     {
+      role: 'Client Website Developer',
+      company: 'Headway Institute',
+      period: 'Nov 2026 – Dec 2026',
+      location: 'Bahadurgarh, Haryana',
+      description: 'Designed and developed the official coaching and career guidance web platform (headwayinstitute.co.in) featuring course directories, admission inquiry workflows, gallery, and direct WhatsApp and call support.',
+      type: 'Client Project',
+      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Firebase'],
+      responsibilities: [
+        'Built a responsive educational portal showcasing Classes 6th–12th coaching, NIOS, Polytechnic, Pharmacy, Nursing, and UG/PG programs',
+        'Implemented dedicated Courses, Admissions, Gallery, and Contact pages with validated inquiry forms',
+        'Integrated Firebase services along with WhatsApp Enquiry and direct call CTAs for immediate student lead capture'
+      ]
+    },
+    {
+      role: 'Client Website Developer',
+      company: 'NeoFound Technologies',
+      period: 'Oct 2026',
+      location: 'Remote',
+      description: 'Designed and developed a modern corporate website for NeoFound Technologies showcasing IT solutions, digital promotion, business automation, and tender & bid support services.',
+      type: 'Client Project',
+      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
+      responsibilities: [
+        'Engineered a multi-section corporate platform covering IT Solutions, Digital Promotion, Business Automation, and Tender & Bid Support',
+        'Built interactive analytics UI widgets and a category-filtered Insights blog section',
+        'Optimized frontend performance, responsive cross-device layouts, and client contact workflows'
+      ]
+    },
+    {
       role: 'Web Development Intern (Frontend)',
       company: 'Labmentix Pvt. Ltd',
       period: 'Sep 2025 – Oct 2025',
