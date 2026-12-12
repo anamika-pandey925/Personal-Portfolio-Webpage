@@ -59,6 +59,30 @@ export interface EducationItem {
   details: string[];
 }
 
+export interface CampaignMetric {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+export interface DigitalMarketingProject {
+  id: string;
+  title: string;
+  client: string;
+  platform: string;
+  badge: string;
+  overview: string;
+  role: string;
+  reportingPeriod?: string;
+  platforms: string[];
+  objectives: string[];
+  responsibilities: string[];
+  tools: string[];
+  metrics?: CampaignMetric[];
+  resultsSummary: string;
+  trackedKpis?: string[];
+}
+
 export const portfolioData = {
   name: 'Anamika Pandey',
   role: 'Frontend Developer',
@@ -482,7 +506,93 @@ export const portfolioData = {
       subtitle: 'Artistic Discipline & Precision',
       description: 'Translating rigorous classical dance timing, discipline, and attention to detail into structured, reliable software.'
     }
-  ]
+  ],
+
+  digitalMarketingProjects: [
+    {
+      id: 'headway-meta-ads',
+      title: 'Headway Institute – Meta Ads Campaign Management',
+      client: 'Headway Institute',
+      platform: 'Meta Ads (Facebook & Instagram)',
+      badge: 'Meta Ads Case Study',
+      overview:
+        'Independently created and managed paid Meta Ads campaigns across Facebook and Instagram for Headway Institute, focusing on student lead generation and direct WhatsApp messaging inquiries through structured audience targeting and ongoing budget optimization.',
+      role: 'Independent Campaign Creator & Digital Marketer',
+      reportingPeriod: 'November 2 – December 1, 2026',
+      platforms: ['Facebook', 'Instagram', 'WhatsApp Messaging', 'Meta Ads Manager'],
+      objectives: [
+        'Lead Generation Campaigns',
+        'WhatsApp Messaging Campaigns',
+        'Audience & Location Targeting',
+        'Budget Optimization'
+      ],
+      responsibilities: [
+        'Independently created and managed Meta Ads campaigns across Facebook and Instagram placements',
+        'Configured and ran Lead Generation and WhatsApp Messaging campaign objectives',
+        'Defined audience and geographic location targeting aligned with course offerings',
+        'Managed campaign budgets, pacing, and ongoing optimization adjustments',
+        'Conducted performance analysis tracking CTR, CPC, impressions, and reach'
+      ],
+      tools: [
+        'Meta Ads Manager',
+        'Facebook Ads',
+        'Instagram Ads',
+        'WhatsApp Business Ads',
+        'Audience & Location Targeting',
+        'CTR & CPC Analysis'
+      ],
+      metrics: [
+        {
+          label: 'Reporting Period',
+          value: 'Nov 2 – Dec 1, 2026',
+          note: 'Verified campaign window'
+        },
+        {
+          label: 'Reported Impressions',
+          value: '139,033',
+          note: 'Across Meta placements'
+        },
+        {
+          label: 'Reported Ad Spend',
+          value: '₹8,404.70',
+          note: 'Managed campaign budget'
+        }
+      ],
+      trackedKpis: ['CTR', 'CPC', 'Impressions', 'Reach'],
+      resultsSummary:
+        'Delivered 139,033 reported impressions within a ₹8,404.70 budget during the November 2 – December 1, 2026 reporting period across Facebook and Instagram lead generation and WhatsApp messaging campaigns, with performance evaluated via CTR, CPC, impressions, and reach.'
+    },
+    {
+      id: 'headway-google-ads',
+      title: 'Headway Institute – Google Ads',
+      client: 'Headway Institute',
+      platform: 'Google Search Ads',
+      badge: 'Google Search Case Study',
+      overview:
+        'Independently created and managed Google Search campaigns for Headway Institute to promote educational courses to high-intent search audiences, covering end-to-end search campaign setup, active monitoring, and performance analysis.',
+      role: 'Independent Campaign Creator & Search Ads Manager',
+      platforms: ['Google Search', 'Google Ads'],
+      objectives: [
+        'Educational Course Promotion',
+        'Search Campaign Setup & Monitoring',
+        'Campaign Performance Analysis'
+      ],
+      responsibilities: [
+        'Independently created and managed Google Search advertising campaigns',
+        'Structured search campaigns focused on educational course promotion',
+        'Handled search campaign setup, ad configuration, and continuous monitoring',
+        'Performed campaign performance analysis to guide ongoing campaign management'
+      ],
+      tools: [
+        'Google Ads',
+        'Google Search Campaigns',
+        'Campaign Setup & Monitoring',
+        'Performance Analysis'
+      ],
+      resultsSummary:
+        'Successfully configured, launched, and monitored Google Search campaigns for educational course promotion with ongoing performance analysis. Numeric campaign performance metrics are intentionally not fabricated and are excluded from this summary.'
+    }
+  ] as DigitalMarketingProject[]
 };
 
 
