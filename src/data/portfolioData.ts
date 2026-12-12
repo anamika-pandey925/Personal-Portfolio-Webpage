@@ -106,6 +106,31 @@ export const portfolioData = {
   
   projects: [
     {
+      title: 'Headway Institute',
+      subtitle: 'Educational Coaching & Career Guidance Portal',
+      description: 'A responsive educational institute website for Headway Institute (Bahadurgarh, Haryana) featuring academic coaching programs, career guidance courses, admission inquiry flows, gallery, and direct WhatsApp and call support.',
+      problem: 'Headway Institute needed a trustworthy, modern web presence to present its diverse school coaching and degree guidance programs and streamline student admission inquiries.',
+      solution: 'Built a responsive React.js and TypeScript web application with Tailwind CSS, Framer Motion, React Hook Form, and Firebase integration for course exploration and instant admission inquiries.',
+      tech: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Firebase'],
+      technology: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Firebase'],
+      image: '/headway-institute.jpg',
+      github: 'https://github.com/anamika-pandey925/headway-institute',
+      live: 'https://headwayinstitute.co.in/',
+      category: 'Client Work' as const,
+      badge: 'Latest Project',
+      features: [
+        'Structured course directory covering Classes 6th–12th, NIOS, Polytechnic, Pharmacy, Nursing, and UG/PG programs',
+        'Dedicated Admissions, Gallery, Courses, and Contact pages with validated inquiry forms',
+        'Integrated WhatsApp Enquiry and direct call CTAs for immediate student support'
+      ],
+      keyFeatures: [
+        'Structured course directory covering Classes 6th–12th, NIOS, Polytechnic, Pharmacy, Nursing, and UG/PG programs',
+        'Dedicated Admissions, Gallery, Courses, and Contact pages with validated inquiry forms',
+        'Integrated WhatsApp Enquiry and direct call CTAs for immediate student support'
+      ],
+      result: 'Successfully launched the official Headway Institute web platform live at headwayinstitute.co.in with responsive navigation and streamlined student inquiry workflows.'
+    },
+    {
       title: 'NeoFound Technologies',
       subtitle: 'Business Technology & Promotion Platform',
       description: 'A professional corporate website for NeoFound Technologies — a company offering IT solutions, digital promotion, business automation, and tender & bid support services for growing companies.',
@@ -117,7 +142,7 @@ export const portfolioData = {
       github: 'https://github.com/anamika-pandey925',
       live: 'https://neofound-technologies.vercel.app/',
       category: 'Client Work' as const,
-      badge: 'Latest Project',
+      badge: 'Client Project',
       rating: 5,
       clientReview: 'A clean, fast, and professional website that perfectly represents our brand and services. Highly impressed with the quality and attention to detail!',
       features: [
@@ -142,7 +167,7 @@ export const portfolioData = {
       technology: ['React.js', 'Firebase', 'Tailwind CSS', 'JavaScript', 'HTML5'],
       image: '/step-up-dance.jpg',
       github: 'https://github.com/anamika-pandey925/step-up-dance-academy',
-      live: 'https://step-up-dance-academy-coral.vercel.app/',
+      live: 'https://www.stepupdanceacademy.co.in/',
       category: 'Client Work' as const,
       badge: 'Client Project',
       rating: 5,
@@ -327,13 +352,27 @@ export const portfolioData = {
 
   internships: [
     {
+      role: 'Freelance Web Developer',
+      company: 'Self-Employed',
+      period: 'Sep 2023 – Present',
+      location: 'Delhi, India',
+      description: 'Designing and building high-performance responsive web applications and landing pages for diverse clients, implementing modern styling and smooth animations.',
+      type: 'Freelance',
+      current: true,
+      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Figma'],
+      responsibilities: [
+        'Transformed Figma designs into pixel-perfect, accessible, and responsive codebases',
+        'Optimized frontend assets, code structure, and metadata across client deliveries',
+        'Collaborated directly with clients to gather requirements, iterate on prototypes, and deliver on schedule'
+      ]
+    },
+    {
       role: 'Web Development Intern (Frontend)',
       company: 'Labmentix Pvt. Ltd',
       period: 'Sep 2025 – Oct 2025',
       location: 'Remote',
       description: 'Engineered responsive, dynamic React components for core web applications. Collaborated on REST API integration, state management logic, and polished Tailwind CSS layouts.',
       type: 'Internship',
-      current: true,
       technologies: ['React.js', 'Tailwind CSS', 'JavaScript', 'REST APIs', 'Git'],
       responsibilities: [
         'Developed reusable, modular React components for internal web applications',
@@ -367,20 +406,6 @@ export const portfolioData = {
         'Built interactive dashboard layouts with responsive state-driven components',
         'Constructed custom validated forms with real-time feedback and accessibility attributes',
         'Collaborated via Git/GitHub version control workflows in agile sprint cycles'
-      ]
-    },
-    {
-      role: 'Freelance Web Developer',
-      company: 'Self-Employed',
-      period: 'Sep 2023 – Present',
-      location: 'Delhi, India',
-      description: 'Designing and building high-performance responsive web applications and landing pages for diverse clients, implementing modern styling and smooth animations.',
-      type: 'Freelance',
-      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Figma'],
-      responsibilities: [
-        'Transformed Figma designs into pixel-perfect, accessible, and responsive codebases',
-        'Optimized frontend assets, code structure, and metadata across client deliveries',
-        'Collaborated directly with clients to gather requirements, iterate on prototypes, and deliver on schedule'
       ]
     }
   ] as ExperienceItem[],
