@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, X, ExternalLink, Sparkles, Award, Trophy, Star } from 'lucide-react';
+import { ShieldCheck, X, ExternalLink, Sparkles, Trophy, CheckCircle2, Eye, Calendar, User } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData, Certificate } from '../data/portfolioData';
 
@@ -140,8 +140,9 @@ const Certificates: React.FC = () => {
                     }}
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="px-4 py-1.5 rounded-full bg-white text-black text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg">
-                      Click to Preview
+                    <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-black text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg">
+                      <Eye size={12} />
+                      View Certificate
                     </span>
                   </div>
                 </div>
@@ -149,11 +150,19 @@ const Certificates: React.FC = () => {
                 {/* Content Details */}
                 <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
-                    <div className="flex items-center gap-2 mb-2 text-[#A855F7]">
-                      <ShieldCheck size={14} />
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
-                        {cert.organization}
-                      </span>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2 text-[#A855F7]">
+                        <ShieldCheck size={14} />
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
+                          {cert.organization}
+                        </span>
+                      </div>
+                      {cert.recipient && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-[#06B6D4] bg-[#06B6D4]/10 border border-[#06B6D4]/20 px-2 py-0.5 rounded-full">
+                          <User size={10} />
+                          {cert.recipient}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="text-base font-bold text-[var(--fg)] group-hover:text-[#A855F7] transition-colors mb-2 tracking-tight">
@@ -163,19 +172,39 @@ const Certificates: React.FC = () => {
                     <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
                       {cert.description}
                     </p>
+
+                    {cert.skillsCovered && cert.skillsCovered.length > 0 && (
+                      <div className="mb-4 pt-3 border-t border-[var(--border)]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#A855F7] block mb-2">
+                          Skills Covered
+                        </span>
+                        <ul className="space-y-1.5">
+                          {cert.skillsCovered.map((skill, sIdx) => (
+                            <li
+                              key={sIdx}
+                              className="flex items-start gap-2 text-xs text-[var(--fg)]/85 leading-snug"
+                            >
+                              <CheckCircle2 size={13} className="text-[#06B6D4] shrink-0 mt-0.5" />
+                              <span>{skill}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-muted)]">
+                      <Calendar size={12} className="text-[#A855F7]" />
                       {cert.date}
                     </span>
 
                     <button
                       onClick={() => setSelectedCert(cert)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A855F7] hover:text-[#C084FC] transition-colors uppercase tracking-wider"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#A855F7]/10 hover:bg-[#A855F7] text-[#A855F7] hover:text-white border border-[#A855F7]/25 transition-all text-[11px] font-bold uppercase tracking-wider"
                     >
-                      <span>Verify</span>
-                      <ExternalLink size={12} />
+                      <span>View Certificate</span>
+                      <ExternalLink size={11} />
                     </button>
                   </div>
                 </div>
@@ -217,20 +246,41 @@ const Certificates: React.FC = () => {
 
               <div className="w-full text-left pr-10">
                 <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#A855F7] block mb-1">
-                  Verified Industry Certificate • {selectedCert.organization}
+                  Verified Certificate • {selectedCert.organization} • {selectedCert.date}
                 </span>
                 <h3 className="text-lg font-bold text-[var(--fg)]">
                   {selectedCert.title}
                 </h3>
+                {selectedCert.recipient && (
+                  <p className="text-xs font-mono text-[#06B6D4] mt-1">
+                    Recipient: {selectedCert.recipient}
+                  </p>
+                )}
               </div>
 
-              <div className="w-full flex items-center justify-center bg-black/40 rounded-2xl overflow-hidden p-3 border border-[var(--border)] max-h-[65vh]">
+              <div className="w-full flex items-center justify-center bg-black/40 rounded-2xl overflow-hidden p-3 border border-[var(--border)] max-h-[68vh]">
                 <img 
                   src={selectedCert.image} 
                   alt={selectedCert.title} 
-                  className="max-w-full max-h-[60vh] object-contain rounded-lg shadow-md"
+                  className="max-w-full max-h-[64vh] object-contain rounded-lg shadow-md"
                 />
               </div>
+
+              {selectedCert.skillsCovered && selectedCert.skillsCovered.length > 0 && (
+                <div className="w-full p-4 rounded-2xl bg-[var(--surface-lighter)]/60 border border-[var(--border)] text-left">
+                  <span className="text-[10px] font-mono uppercase tracking-widest font-bold text-[#A855F7] block mb-2">
+                    Skills Covered
+                  </span>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {selectedCert.skillsCovered.map((skill, idx) => (
+                      <li key={idx} className="flex items-start gap-1.5 text-xs text-[var(--fg)]/85">
+                        <CheckCircle2 size={13} className="text-[#06B6D4] shrink-0 mt-0.5" />
+                        <span>{skill}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="w-full flex items-center justify-center gap-2 text-xs font-mono text-[var(--text-muted)] bg-[var(--surface-lighter)] py-2.5 px-4 rounded-xl border border-[var(--border)]">
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

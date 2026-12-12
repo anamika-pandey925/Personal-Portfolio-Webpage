@@ -45,6 +45,8 @@ export interface Certificate {
   date: string;
   image: string;
   description: string;
+  recipient?: string;
+  skillsCovered?: string[];
   credentialUrl?: string;
 }
 
@@ -435,6 +437,19 @@ export const portfolioData = {
   ] as EducationItem[],
 
   certificates: [
+    {
+      title: 'AI Tools & Claude Workshop',
+      organization: 'be10x',
+      recipient: 'Anamika',
+      date: 'December 12, 2026',
+      image: '/certificates/be10x-ai-tools-claude-workshop.jpg',
+      description: 'Certificate of Completion awarded for successfully completing the AI Tools & Claude Workshop.',
+      skillsCovered: [
+        'Creating presentations using AI.',
+        'Analysing data using AI.',
+        'Coding and debugging with AI tools.'
+      ]
+    },
     {
       title: 'Web Development Internship Certificate',
       organization: 'LABMENTIX PVT. LTD',
