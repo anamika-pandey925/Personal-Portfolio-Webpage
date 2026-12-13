@@ -130,7 +130,7 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
             >
               <span>{role}</span>
               <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/25">
-                React.js | JavaScript | Digital Marketing | Meta Ads | Google Ads
+                React.js | JavaScript | Digital Marketing
               </span>
             </motion.h2>
 

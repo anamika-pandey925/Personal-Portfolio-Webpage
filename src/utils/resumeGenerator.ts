@@ -4,8 +4,8 @@ import { portfolioData } from '../data/portfolioData';
 const PAGE_W = 210;
 const PAGE_H = 297;
 const MARGIN_X = 14;
-const MARGIN_TOP = 14;
-const MARGIN_BOTTOM = 13;
+const MARGIN_TOP = 13;
+const MARGIN_BOTTOM = 12;
 const CONTENT_W = PAGE_W - MARGIN_X * 2;
 
 const COLOR_NAVY: [number, number, number] = [30, 58, 138];
@@ -19,7 +19,19 @@ const sanitizePdfText = (text: string): string => text.replace(/₹/g, 'INR ');
 
 export const buildResumePDFDocument = (): jsPDF => {
   const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-  const { name, headline, contact, socialLinks, skills, internships, projects, certificates, education } = portfolioData;
+  const {
+    name,
+    headline,
+    contact,
+    socialLinks,
+    skills,
+    internships,
+    projects,
+    digitalMarketingProjects,
+    certificates,
+    achievements,
+    education,
+  } = portfolioData;
 
   let y = MARGIN_TOP;
 
@@ -31,17 +43,17 @@ export const buildResumePDFDocument = (): jsPDF => {
   };
 
   const drawSectionHeader = (title: string) => {
-    ensureSpace(11);
-    y += 2.2;
+    ensureSpace(10);
+    y += 1.8;
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(10);
+    pdf.setFontSize(9.8);
     pdf.setTextColor(...COLOR_NAVY);
     pdf.text(title.toUpperCase(), MARGIN_X, y);
-    y += 1.4;
+    y += 1.3;
     pdf.setDrawColor(...COLOR_NAVY);
     pdf.setLineWidth(0.45);
     pdf.line(MARGIN_X, y, PAGE_W - MARGIN_X, y);
-    y += 4;
+    y += 3.8;
   };
 
   const drawWrappedText = (
@@ -51,7 +63,7 @@ export const buildResumePDFDocument = (): jsPDF => {
     fontSize: number,
     color: [number, number, number],
     fontStyle: 'normal' | 'bold' = 'normal',
-    lineHeightMm = 3.9
+    lineHeightMm = 3.7
   ) => {
     const cleanText = sanitizePdfText(text);
     pdf.setFont('helvetica', fontStyle);
@@ -69,7 +81,7 @@ export const buildResumePDFDocument = (): jsPDF => {
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(8.2);
     let cursorX = MARGIN_X;
-    const rowHeight = 4;
+    const rowHeight = 3.8;
 
     items.forEach((item, idx) => {
       const sepText = idx < items.length - 1 ? '  |  ' : '';
@@ -96,43 +108,43 @@ export const buildResumePDFDocument = (): jsPDF => {
         cursorX += sepW;
       }
     });
-    y += 4.5;
+    y += 4.2;
   };
 
   // ── HEADER ──────────────────────────────────────────────────────────────────
   pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(19);
+  pdf.setFontSize(18.5);
   pdf.setTextColor(...COLOR_NAVY);
   pdf.text(name, MARGIN_X, y);
-  y += 5.5;
+  y += 5.2;
 
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(9.2);
   pdf.setTextColor(...COLOR_DARK);
   pdf.text(headline, MARGIN_X, y);
-  y += 4.6;
+  y += 4.3;
 
   drawInlineLinksRow([
     { label: contact.location },
     { label: contact.phone },
     { label: contact.email, url: `mailto:${contact.email}` },
-    { label: 'Portfolio', url: 'https://anamika-portfolio-navy.vercel.app' },
+    { label: 'Portfolio', url: 'https://anamika-portfolio-navy.vercel.app/' },
     { label: 'LinkedIn', url: socialLinks.linkedin },
     { label: 'GitHub', url: socialLinks.github },
   ]);
 
   // ── 1. PROFESSIONAL SUMMARY ─────────────────────────────────────────────────
-  drawSectionHeader('Professional Summary');
-  drawWrappedText(portfolioData.about.bio, MARGIN_X, CONTENT_W, 8.7, COLOR_BODY, 'normal', 3.9);
-  y += 0.8;
+  drawSectionHeader('1. Professional Summary');
+  drawWrappedText(portfolioData.about.bio, MARGIN_X, CONTENT_W, 8.5, COLOR_BODY, 'normal', 3.7);
+  y += 0.6;
 
   // ── 2. TECHNICAL SKILLS ─────────────────────────────────────────────────────
-  drawSectionHeader('Technical Skills');
+  drawSectionHeader('2. Technical Skills');
   const skillGroups: { label: string; category: string }[] = [
     { label: 'Frontend Development', category: 'Frontend Development' },
     { label: 'Digital Marketing', category: 'Digital Marketing' },
-    { label: 'Tools & Platforms', category: 'Tools' },
-    { label: 'Other Skills', category: 'Other' },
+    { label: 'Tools', category: 'Tools' },
+    { label: 'Other Skills', category: 'Other Skills' },
   ];
 
   for (const group of skillGroups) {
@@ -145,7 +157,7 @@ export const buildResumePDFDocument = (): jsPDF => {
     ensureSpace(5);
     const labelText = `${group.label}: `;
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.6);
+    pdf.setFontSize(8.4);
     pdf.setTextColor(...COLOR_DARK);
     pdf.text(labelText, MARGIN_X, y);
     const labelW = pdf.getTextWidth(labelText);
@@ -155,35 +167,41 @@ export const buildResumePDFDocument = (): jsPDF => {
     const wrapped = pdf.splitTextToSize(items, CONTENT_W - labelW) as string[];
     wrapped.forEach((line, i) => {
       if (i > 0) {
-        y += 3.8;
-        ensureSpace(4.5);
+        y += 3.6;
+        ensureSpace(4.2);
       }
       pdf.text(line, MARGIN_X + (i === 0 ? labelW : 0), y);
     });
-    y += 4.2;
+    y += 3.9;
   }
 
-  // ── 3. WORK EXPERIENCE ──────────────────────────────────────────────────────
-  drawSectionHeader('Work Experience');
+  // ── 3. PROFESSIONAL EXPERIENCE ──────────────────────────────────────────────
+  drawSectionHeader('3. Professional Experience');
   for (const exp of internships) {
     ensureSpace(14);
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(9.4);
+    pdf.setFontSize(9.2);
     pdf.setTextColor(...COLOR_DARK);
     pdf.text(exp.role, MARGIN_X, y);
 
     pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.4);
+    pdf.setFontSize(8.2);
     pdf.setTextColor(...COLOR_MUTED);
     const periodW = pdf.getTextWidth(exp.period);
     pdf.text(exp.period, PAGE_W - MARGIN_X - periodW, y);
-    y += 3.9;
+    y += 3.7;
 
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.5);
+    pdf.setFontSize(8.3);
     pdf.setTextColor(...COLOR_LINK);
-    pdf.text(`${exp.company}  |  ${exp.location}  |  ${exp.type}`, MARGIN_X, y);
-    y += 3.8;
+    const metaText = `${exp.company}  |  ${exp.location}  |  ${exp.type}`;
+    pdf.text(metaText, MARGIN_X, y);
+    if (exp.website) {
+      const siteLabel = `  |  ${exp.website}`;
+      const metaW = pdf.getTextWidth(metaText);
+      pdf.textWithLink(siteLabel, MARGIN_X + metaW, y, { url: exp.website });
+    }
+    y += 3.6;
 
     const bullets =
       exp.websiteResponsibilities || exp.marketingResponsibilities
@@ -198,135 +216,145 @@ export const buildResumePDFDocument = (): jsPDF => {
         : exp.responsibilities;
 
     for (const bullet of bullets) {
-      drawWrappedText(`• ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.3, COLOR_BODY, 'normal', 3.7);
+      drawWrappedText(`• ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.1, COLOR_BODY, 'normal', 3.5);
     }
 
     if (exp.technologies.length > 0) {
       drawWrappedText(
-        `Tools: ${exp.technologies.join(', ')}`,
+        `Technologies & Tools: ${exp.technologies.join(', ')}`,
         MARGIN_X + 2,
         CONTENT_W - 2,
-        8,
+        7.8,
         COLOR_MUTED,
         'normal',
-        3.5
+        3.4
       );
     }
-    y += 1.6;
+    y += 1.3;
   }
 
-  // ── 4. LIVE WEBSITE & DEVELOPMENT PROJECTS ──────────────────────────────────
-  drawSectionHeader('Projects');
+  // ── 4. PROJECTS ─────────────────────────────────────────────────────────────
+  drawSectionHeader('4. Projects');
   for (const proj of projects) {
-    ensureSpace(14);
+    ensureSpace(12);
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(9.2);
+    pdf.setFontSize(8.9);
     pdf.setTextColor(...COLOR_DARK);
-    const titleStr = `${proj.title}${proj.subtitle ? ` – ${proj.subtitle}` : ''}`;
+    const titleStr = `${proj.title}${proj.role ? ` (${proj.role})` : proj.subtitle ? ` – ${proj.subtitle}` : ''}`;
     pdf.text(titleStr, MARGIN_X, y);
 
     const hasLiveSite = proj.live && !proj.live.includes('github.com');
-    const linkLabel = hasLiveSite ? 'LIVE DEMO' : 'GitHub';
+    const linkLabel = hasLiveSite ? 'Live Website' : 'GitHub';
     const linkUrl = hasLiveSite ? proj.live : proj.github;
     if (linkUrl) {
       pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(8.2);
+      pdf.setFontSize(8);
       pdf.setTextColor(...COLOR_LINK);
       const lw = pdf.getTextWidth(linkLabel);
       pdf.textWithLink(linkLabel, PAGE_W - MARGIN_X - lw, y, { url: linkUrl });
     }
-    y += 3.8;
+    y += 3.5;
 
     if (hasLiveSite) {
       pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(8);
+      pdf.setFontSize(7.9);
       pdf.setTextColor(...COLOR_LINK);
-      pdf.textWithLink(`Live Demo: ${proj.live}`, MARGIN_X + 2, y, { url: proj.live });
-      y += 3.5;
+      pdf.textWithLink(proj.live, MARGIN_X + 2, y, { url: proj.live });
+      y += 3.3;
     }
 
     drawWrappedText(
       `Tech: ${(proj.technology ?? proj.tech).join(', ')} — ${proj.description}`,
       MARGIN_X + 2,
       CONTENT_W - 2,
-      8.2,
+      8,
       COLOR_BODY,
       'normal',
-      3.6
+      3.4
     );
-    y += 1.2;
+    y += 1;
   }
 
-  // ── 5. DIGITAL MARKETING CASE STUDY ─────────────────────────────────────────
-  const dm = portfolioData.digitalMarketingProjects[0];
-  if (dm) {
-    drawSectionHeader('Digital Marketing Case Study');
-    ensureSpace(14);
+  // Digital Marketing Projects within Projects section
+  for (const dm of digitalMarketingProjects) {
+    ensureSpace(11);
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(9.2);
+    pdf.setFontSize(8.9);
     pdf.setTextColor(...COLOR_DARK);
-    pdf.text(`${dm.title} (${dm.platforms.join(' & ')})`, MARGIN_X, y);
-    y += 3.8;
-    drawWrappedText(dm.resultsSummary, MARGIN_X + 2, CONTENT_W - 2, 8.2, COLOR_BODY, 'normal', 3.7);
-    y += 1.2;
+    pdf.text(`${dm.title} (${dm.platforms.join(', ')})`, MARGIN_X, y);
+    y += 3.5;
+    drawWrappedText(dm.resultsSummary, MARGIN_X + 2, CONTENT_W - 2, 8, COLOR_BODY, 'normal', 3.4);
+    y += 1;
   }
 
-  // ── 6. CERTIFICATIONS ───────────────────────────────────────────────────────
-  drawSectionHeader('Certifications');
-  for (const cert of certificates) {
-    ensureSpace(6);
+  // ── 5. EDUCATION ────────────────────────────────────────────────────────────
+  drawSectionHeader('5. Education');
+  for (const edu of education) {
+    ensureSpace(8.5);
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(8.6);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(`• ${cert.title}`, MARGIN_X, y);
-
-    const rightText = `${cert.organization} | ${cert.date}`;
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.2);
-    pdf.setTextColor(...COLOR_MUTED);
-    const rw = pdf.getTextWidth(rightText);
-    pdf.text(rightText, PAGE_W - MARGIN_X - rw, y);
-    y += 3.8;
-
-    if (cert.skillsCovered && cert.skillsCovered.length > 0) {
-      drawWrappedText(
-        `Skills covered: ${cert.skillsCovered.join(' ')}`,
-        MARGIN_X + 3,
-        CONTENT_W - 3,
-        8,
-        COLOR_MUTED,
-        'normal',
-        3.5
-      );
-    }
-  }
-  y += 1;
-
-  // ── 7. EDUCATION ────────────────────────────────────────────────────────────
-  drawSectionHeader('Education');
-  for (const edu of education) {
-    ensureSpace(9);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.8);
     pdf.setTextColor(...COLOR_DARK);
     pdf.text(edu.degree, MARGIN_X, y);
 
     pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.2);
+    pdf.setFontSize(8.1);
     pdf.setTextColor(...COLOR_MUTED);
     const pw = pdf.getTextWidth(edu.period);
     pdf.text(edu.period, PAGE_W - MARGIN_X - pw, y);
-    y += 3.7;
+    y += 3.5;
 
     pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.2);
+    pdf.setFontSize(8);
     pdf.setTextColor(...COLOR_BODY);
     pdf.text(
       `${edu.institution}  |  ${edu.location}${edu.cgpa ? `  |  CGPA: ${edu.cgpa}` : ''}`,
       MARGIN_X,
       y
     );
-    y += 4.3;
+    y += 4;
+  }
+
+  // ── 6. CERTIFICATIONS & ACHIEVEMENTS ────────────────────────────────────────
+  drawSectionHeader('6. Certifications & Achievements');
+  for (const cert of certificates) {
+    ensureSpace(6);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.3);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(`• ${cert.title}`, MARGIN_X, y);
+
+    const rightText = `${cert.organization} | ${cert.date}`;
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8);
+    pdf.setTextColor(...COLOR_MUTED);
+    const rw = pdf.getTextWidth(rightText);
+    pdf.text(rightText, PAGE_W - MARGIN_X - rw, y);
+    y += 3.5;
+
+    if (cert.skillsCovered && cert.skillsCovered.length > 0) {
+      drawWrappedText(
+        `Skills covered: ${cert.skillsCovered.join(', ')}`,
+        MARGIN_X + 3,
+        CONTENT_W - 3,
+        7.8,
+        COLOR_MUTED,
+        'normal',
+        3.3
+      );
+    }
+  }
+
+  for (const ach of achievements) {
+    ensureSpace(5);
+    drawWrappedText(
+      `• Achievement — ${ach.title} (${ach.subtitle}): ${ach.description}`,
+      MARGIN_X,
+      CONTENT_W,
+      7.9,
+      COLOR_BODY,
+      'normal',
+      3.4
+    );
   }
 
   return pdf;

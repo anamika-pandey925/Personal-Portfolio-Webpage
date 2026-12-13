@@ -1,6 +1,7 @@
 export interface Project {
   title: string;
   subtitle?: string;
+  role?: string;
   description: string;
   problem?: string;
   solution?: string;
@@ -22,7 +23,7 @@ export interface Project {
 
 export interface SkillItem {
   name: string;
-  category: 'Frontend Development' | 'Digital Marketing' | 'Tools' | 'Other';
+  category: 'Frontend Development' | 'Digital Marketing' | 'Tools' | 'Other Skills';
   icon: string;
   description?: string;
 }
@@ -32,6 +33,7 @@ export interface ExperienceItem {
   company: string;
   period: string;
   location: string;
+  website?: string;
   description: string;
   type: 'Internship' | 'Freelance' | 'Client Project';
   current?: boolean;
@@ -98,8 +100,8 @@ export interface DigitalMarketingProject {
 export const portfolioData = {
   name: 'Anamika Pandey',
   role: 'Frontend Developer',
-  headline: 'Frontend Developer | React.js | JavaScript | Digital Marketing | Meta Ads | Google Ads',
-  tagline: 'Frontend Developer with practical experience in React.js, JavaScript, HTML5, CSS3 and responsive web development, plus independent Meta Ads and Google Search Ads campaign management.',
+  headline: 'Frontend Developer | React.js | JavaScript | Digital Marketing',
+  tagline: 'Frontend Developer with practical experience in React.js, JavaScript, HTML5, CSS3 and responsive web development, with additional practical experience in Digital Marketing and advertising campaign management.',
   profileImage: '/profile.png',
   about: {
     greeting: "Hi, I'm Anamika Pandey",
@@ -171,9 +173,10 @@ export const portfolioData = {
     {
       title: 'Step Up Dance Academy',
       subtitle: 'Client Website & Class Portal',
-      description: 'Developed a responsive dance academy website using React.js and Tailwind CSS showcasing dance disciplines, class presentation, batch schedules, student reviews, and inquiry registration.',
+      role: 'Frontend Developer',
+      description: 'Developed a responsive website for a dance academy to showcase its services, classes and academy information.',
       problem: 'The academy needed an organized online presence to showcase diverse dance genres, schedule details, and capture student enrollment inquiries.',
-      solution: 'Designed and built a fast, responsive web portal with React.js, JavaScript, Tailwind CSS, and Firebase integration featuring class presentations and inquiry registration.',
+      solution: 'Developed the website using React.js, Tailwind CSS, and Firebase integration with responsive user interfaces and user-friendly navigation.',
       tech: ['React.js', 'JavaScript', 'Tailwind CSS', 'Firebase'],
       technology: ['React.js', 'JavaScript', 'Tailwind CSS', 'Firebase'],
       image: '/step-up-dance.jpg',
@@ -184,14 +187,14 @@ export const portfolioData = {
       rating: 5,
       clientReview: 'Anamika created a stunning, highly responsive site for our dance academy. It is fast, beautifully structured, and has significantly boosted our student registrations!',
       features: [
-        'Interactive class schedule explorer by dance style and skill level',
-        'Student testimonials and showcase media integration',
-        'Lead capture inquiry system with automated notifications'
+        'Developed the website using React.js with responsive user interfaces',
+        'Styled with Tailwind CSS for user-friendly navigation and responsive layouts',
+        'Integrated Firebase functionality for student inquiry capture'
       ],
       keyFeatures: [
-        'Interactive class schedule explorer by dance style and skill level',
-        'Student testimonials and showcase media integration',
-        'Lead capture inquiry system with automated notifications'
+        'Developed the website using React.js with responsive user interfaces',
+        'Styled with Tailwind CSS for user-friendly navigation and responsive layouts',
+        'Integrated Firebase functionality for student inquiry capture'
       ],
       result: 'Successfully launched the client website, enabling prospective students to easily browse courses and submit registrations.'
     },
@@ -336,27 +339,27 @@ export const portfolioData = {
 
     // Digital Marketing
     { name: 'Meta Ads', category: 'Digital Marketing', icon: 'meta', description: 'Creating and managing paid campaigns across Facebook and Instagram placements' },
-    { name: 'Google Ads', category: 'Digital Marketing', icon: 'googleads', description: 'Search campaign setup, monitoring, and educational course promotion' },
+    { name: 'Google Ads (Search Campaigns)', category: 'Digital Marketing', icon: 'googleads', description: 'Search campaign creation, keyword targeting, and educational course promotion' },
     { name: 'Lead Generation', category: 'Digital Marketing', icon: 'leadgen', description: 'Lead generation and WhatsApp messaging campaigns for student enquiries' },
-    { name: 'Campaign Management', category: 'Digital Marketing', icon: 'campaign', description: 'Campaign objectives, budget management, creatives, and ongoing optimization' },
+    { name: 'Campaign Management', category: 'Digital Marketing', icon: 'campaign', description: 'Campaign objectives, budget management, ad creatives, and ongoing optimization' },
     { name: 'Audience Targeting', category: 'Digital Marketing', icon: 'target', description: 'Audience segmentation and geographic location targeting for ad sets' },
-    { name: 'Campaign Performance Analysis', category: 'Digital Marketing', icon: 'analytics', description: 'Monitoring impressions, reach, clicks, CTR, CPC, and ad expenditure' },
+    { name: 'Performance Analysis', category: 'Digital Marketing', icon: 'analytics', description: 'Monitoring impressions, reach, clicks, CTR, CPC, and advertising expenditure' },
 
     // Tools
     { name: 'VS Code', category: 'Tools', icon: 'vscode', description: 'Primary code editor with extensions, debugging, and formatting workflow' },
     { name: 'Git', category: 'Tools', icon: 'git', description: 'Version control, branching, committing, and code history management' },
     { name: 'GitHub', category: 'Tools', icon: 'github', description: 'Repository hosting, collaboration, and CI/CD deployment integration' },
     { name: 'Postman', category: 'Tools', icon: 'postman', description: 'REST API request testing, payload inspection, and endpoint verification' },
-    { name: 'Firebase', category: 'Tools', icon: 'firebase', description: 'Database, form inquiry backend services, and web app integration' },
     { name: 'Canva', category: 'Tools', icon: 'canva', description: 'Designing promotional ad creatives and visual campaign assets' },
     { name: 'Excel', category: 'Tools', icon: 'excel', description: 'Tracking campaign metrics, spend reporting, and performance analysis' },
     { name: 'Vercel', category: 'Tools', icon: 'vercel', description: 'Production frontend deployment, custom domains, and preview builds' },
     { name: 'Netlify', category: 'Tools', icon: 'netlify', description: 'Static and SPA hosting with continuous Git deployment' },
 
-    // Other
-    { name: 'Responsive Web Design', category: 'Other', icon: 'layout', description: 'Mobile, tablet, and desktop layouts with cross-device visual consistency' },
-    { name: 'REST APIs', category: 'Other', icon: 'api', description: 'Asynchronous data fetching, JSON handling, and error state management' },
-    { name: 'UI/UX Fundamentals', category: 'Other', icon: 'uiux', description: 'Usability, visual hierarchy, clean layouts, and user-friendly interfaces' }
+    // Other Skills
+    { name: 'Responsive Web Design', category: 'Other Skills', icon: 'layout', description: 'Mobile, tablet, and desktop layouts with cross-device visual consistency' },
+    { name: 'REST APIs', category: 'Other Skills', icon: 'api', description: 'Asynchronous data fetching, JSON handling, and error state management' },
+    { name: 'Firebase', category: 'Other Skills', icon: 'firebase', description: 'Database, form inquiry backend services, and web app integration' },
+    { name: 'UI/UX Fundamentals', category: 'Other Skills', icon: 'uiux', description: 'Usability, visual hierarchy, clean layouts, and user-friendly interfaces' }
   ] as SkillItem[],
 
   internships: [
@@ -377,36 +380,37 @@ export const portfolioData = {
     },
     {
       role: 'Client Website Developer & Digital Marketing Executive',
-      company: 'Headway Institute',
-      period: 'November 2026 – Present',
+      company: 'Headway Institute & Coaching Centre',
+      period: 'June 2026 – Present',
       location: 'Bahadurgarh, Haryana',
-      description: 'Designed and developed the official Headway Institute website (www.headwayinstitute.co.in) while independently creating and managing Meta Ads and Google Search Ads campaigns for educational course promotion and student enquiries.',
+      website: 'https://www.headwayinstitute.co.in/',
+      description: 'Designed and developed the official coaching and career guidance website and currently manage digital marketing activities, including Meta Ads and Google Search Ads campaigns.',
       type: 'Client Project',
       current: true,
       technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Meta Ads Manager', 'Google Ads', 'Canva', 'Excel'],
       websiteResponsibilities: [
-        'Designed and developed the official Headway Institute website',
-        'Developed responsive educational website pages',
-        'Created Courses, Admissions, Gallery and Contact sections',
-        'Implemented admission enquiry forms',
+        'Designed and developed a responsive educational website',
+        'Built Courses, Admissions, Gallery and Contact pages',
+        'Created admission enquiry forms and student enquiry workflows',
         'Integrated Firebase services',
         'Added WhatsApp enquiry and direct call functionality',
-        'Improved website usability and responsive layouts'
+        'Developed responsive layouts for mobile, tablet and desktop devices'
       ],
       marketingResponsibilities: [
         'Independently created and managed Meta Ads campaigns',
         'Managed Facebook and Instagram advertising campaigns',
         'Created lead generation and WhatsApp messaging campaigns',
-        'Independently created and managed Google Search Ads campaigns',
-        'Worked on campaign objectives, audience targeting, location targeting and budgets',
-        'Created advertising creatives and promotional campaigns',
+        'Planned audience targeting and location targeting',
+        'Managed campaign budgets and advertising creatives',
+        'Created and managed Google Search Ads campaigns',
+        'Worked on educational course promotion and keyword targeting',
         'Monitored impressions, reach, clicks, CTR, CPC and advertising expenditure',
-        'Analysed campaign reports and performance'
+        'Analysed campaign reports and monitored advertising performance'
       ],
       responsibilities: [
-        'Designed and developed the official Headway Institute website (Courses, Admissions, Gallery & Contact sections) with Firebase, admission enquiry forms, WhatsApp enquiry, and direct call functionality',
-        'Independently created and managed Meta Ads (Facebook & Instagram lead generation and WhatsApp messaging) and Google Search Ads campaigns',
-        'Managed campaign objectives, audience and location targeting, budgets, advertising creatives, and performance analysis (impressions, reach, clicks, CTR, CPC, and spend)'
+        'Designed and developed a responsive educational website (Courses, Admissions, Gallery & Contact pages) with Firebase, admission enquiry forms, WhatsApp enquiry, and direct call functionality',
+        'Independently created and managed Meta Ads (Facebook & Instagram lead generation and WhatsApp messaging) and Google Search Ads campaigns for educational course promotion',
+        'Planned audience and location targeting, managed budgets and ad creatives, and monitored impressions, reach, clicks, CTR, CPC, and advertising expenditure'
       ]
     },
     {
@@ -527,9 +531,9 @@ export const portfolioData = {
       image: '/certificates/be10x-ai-tools-claude-workshop.jpg',
       description: 'Certificate of Completion awarded for successfully completing the AI Tools & Claude Workshop.',
       skillsCovered: [
-        'AI-powered presentations.',
-        'AI-based data analysis.',
-        'AI-assisted coding and debugging.'
+        'AI-powered presentations',
+        'AI-based data analysis',
+        'AI-assisted coding and debugging'
       ]
     },
     {
@@ -607,84 +611,89 @@ export const portfolioData = {
 
   digitalMarketingProjects: [
     {
-      id: 'headway-digital-advertising',
-      title: 'Headway Institute – Digital Advertising Campaign Management',
-      client: 'Headway Institute',
-      platform: 'Meta Ads Manager & Google Ads – Search Campaigns',
-      badge: 'Digital Advertising Case Study',
+      id: 'headway-meta-ads',
+      title: 'Headway Institute – Meta Ads Campaign Management',
+      client: 'Headway Institute & Coaching Centre',
+      platform: 'Meta Ads Manager (Facebook & Instagram)',
+      badge: 'Meta Ads Case Study',
       overview:
-        'Independently created and managed paid digital advertising campaigns for Headway Institute across Meta Ads Manager (Facebook & Instagram) and Google Ads – Search Campaigns to promote educational courses and generate student enquiries.',
+        'Independently created and managed Meta Ads campaigns across Facebook and Instagram for Headway Institute, focusing on lead generation and WhatsApp messaging campaigns through structured audience targeting, budget management, and ad creative management.',
       role: 'Client Website Developer & Digital Marketing Executive',
       reportingPeriod: 'November 2 – December 1, 2026',
-      platforms: ['Meta Ads Manager', 'Google Ads – Search Campaigns'],
+      platforms: ['Meta Ads Manager', 'Facebook', 'Instagram', 'WhatsApp Messaging'],
       objectives: [
-        'Campaign Creation & Management',
+        'Lead Generation Campaigns',
+        'WhatsApp Messaging Campaigns',
         'Audience & Location Targeting',
-        'Lead Generation & WhatsApp Messaging',
-        'Budget Management & Performance Analysis'
+        'Budget & Ad Creative Management'
       ],
       responsibilities: [
-        'Campaign creation and end-to-end management across Meta Ads Manager and Google Ads',
-        'Audience targeting and geographic location targeting aligned with course offerings',
-        'Lead generation and WhatsApp messaging campaigns across Facebook and Instagram',
-        'Search campaign setup, educational course promotion, and monitoring on Google Ads',
-        'Budget management, creative preparation, and campaign performance analysis (impressions, reach, clicks, CTR, CPC, and spend)'
+        'Campaign creation and management across Facebook and Instagram',
+        'Audience targeting and geographic location targeting for course enquiries',
+        'Budget management, ad creative management, and campaign optimization',
+        'Lead generation and WhatsApp messaging campaign execution',
+        'Campaign performance analysis tracking CTR, CPC, impressions, reach, clicks, and spend'
       ],
       tools: [
         'Meta Ads Manager',
-        'Google Ads – Search Campaigns',
-        'Facebook & Instagram Ads',
-        'WhatsApp Messaging Ads',
+        'Facebook Ads',
+        'Instagram Ads',
+        'WhatsApp Business Ads',
         'Canva',
         'Excel'
       ],
       metrics: [
         {
-          label: 'Meta Reporting Period',
+          label: 'Reporting Period',
           value: 'Nov 2 – Dec 1, 2026',
-          note: 'Verified Meta Ads window'
+          note: 'Verified campaign window'
         },
         {
           label: 'Reported Impressions',
           value: '139,033',
-          note: 'Verified Meta Ads data'
+          note: 'Actual reported Meta data'
         },
         {
           label: 'Reported Ad Spend',
           value: '₹8,404.70',
-          note: 'Verified Meta Ads spend'
+          note: 'Managed campaign budget'
         }
       ],
-      trackedKpis: ['CTR', 'CPC', 'Impressions', 'Reach', 'Clicks', 'Ad Spend'],
+      trackedKpis: ['CTR', 'CPC', 'Impressions', 'Reach', 'Clicks'],
       resultsSummary:
-        'Meta Ads Manager delivered 139,033 reported impressions within ₹8,404.70 ad spend during November 2 – December 1, 2026 across lead generation and WhatsApp messaging campaigns. Google Ads Search campaigns were independently created and monitored for educational course promotion (numeric Google Ads metrics are intentionally not fabricated).',
-      platformBreakdowns: [
-        {
-          name: 'Meta Ads Manager',
-          subtitle: 'Facebook & Instagram Advertising',
-          highlights: [
-            'Lead generation and WhatsApp messaging campaigns',
-            'Audience targeting, location targeting, and budget optimization',
-            'Monitored impressions, reach, clicks, CTR, CPC, and ad spend'
-          ],
-          metrics: [
-            { label: 'Reporting Period', value: 'Nov 2 – Dec 1, 2026' },
-            { label: 'Reported Impressions', value: '139,033' },
-            { label: 'Reported Ad Spend', value: '₹8,404.70' }
-          ],
-          trackedKpis: ['CTR', 'CPC', 'Impressions', 'Reach']
-        },
-        {
-          name: 'Google Ads – Search Campaigns',
-          subtitle: 'Educational Course Promotion',
-          highlights: [
-            'Independently created and managed Google Search campaigns',
-            'Search campaign setup and ongoing monitoring',
-            'Campaign performance analysis for course enquiries'
-          ],
-          note: 'Numeric Google Ads performance figures are not invented or estimated.'
-        }
-      ]
+        'Delivered 139,033 reported impressions within ₹8,404.70 reported ad spend during November 2 – December 1, 2026 across Facebook and Instagram lead generation and WhatsApp messaging campaigns, analyzed via CTR, CPC, impressions, and reach.'
+    },
+    {
+      id: 'headway-google-search-ads',
+      title: 'Headway Institute – Google Search Ads Campaign Management',
+      client: 'Headway Institute & Coaching Centre',
+      platform: 'Google Ads (Search Campaigns)',
+      badge: 'Google Search Ads Case Study',
+      overview:
+        'Independently created and managed Google Search Ads campaigns for Headway Institute to promote educational courses and capture high-intent student search queries through keyword targeting, structured ad copy, budget management, and performance analysis.',
+      role: 'Client Website Developer & Digital Marketing Executive',
+      platforms: ['Google Ads', 'Google Search Campaigns'],
+      objectives: [
+        'Educational Course Promotion',
+        'Search Campaign Creation & Setup',
+        'Keyword & Audience Targeting',
+        'Campaign Performance Analysis'
+      ],
+      responsibilities: [
+        'Google Search campaign creation, setup, and active management',
+        'Keyword targeting and audience/location configuration for coaching courses',
+        'Budget management and search ad creative management',
+        'Lead generation support aligned with enquiry workflows',
+        'Ongoing campaign performance analysis and report monitoring'
+      ],
+      tools: [
+        'Google Ads',
+        'Google Search Campaigns',
+        'Keyword Targeting',
+        'Excel'
+      ],
+      resultsSummary:
+        'Successfully created, configured, and monitored Google Search Ads campaigns for educational course promotion. Actual available campaign data only is reported — numeric Google Ads figures or unverified conversions are not invented.'
     }
   ] as DigitalMarketingProject[]
 };

@@ -81,7 +81,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
             {project.subtitle && (
               <p className="text-xs font-mono text-[var(--text-muted)] mb-3">
-                {project.subtitle}
+                {project.subtitle}{project.role ? ` • Role: ${project.role}` : ''}
               </p>
             )}
 
@@ -119,7 +119,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A855F7] hover:text-[#C084FC] transition-colors uppercase tracking-wider"
               >
-                <span>{project.live.includes('github.com') ? 'View App Repo' : 'Live Demo'}</span>
+                <span>{project.live.includes('github.com') ? 'View App Repo' : 'Live Website'}</span>
                 <ArrowUpRight size={14} />
               </a>
 

@@ -181,7 +181,7 @@ const Skills: React.FC = () => {
   const allSkills = portfolioData.skills;
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'Frontend Development', 'Digital Marketing', 'Tools', 'Other'];
+  const categories = ['All', 'Frontend Development', 'Digital Marketing', 'Tools', 'Other Skills'];
 
   const filteredSkills = selectedCategory === 'All'
     ? allSkills

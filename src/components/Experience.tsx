@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Briefcase, Sparkles, CheckCircle2, ChevronRight, Laptop, Award } from 'lucide-react';
+import { Calendar, MapPin, Briefcase, Sparkles, CheckCircle2, Laptop, ExternalLink } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData, ExperienceItem } from '../data/portfolioData';
 
@@ -59,6 +59,20 @@ const ExperienceNode: React.FC<{ item: ExperienceItem; index: number }> = ({ ite
               <span className="px-2 py-0.5 rounded bg-[var(--surface-lighter)] text-[10px] uppercase font-mono tracking-wider">
                 {item.type}
               </span>
+              {item.website && (
+                <>
+                  <span>•</span>
+                  <a
+                    href={item.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#06B6D4] hover:text-[#A855F7] transition-colors font-mono"
+                  >
+                    <span>Live Website</span>
+                    <ExternalLink size={11} />
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
