@@ -39,14 +39,12 @@ const MarketingCaseStudyCard: React.FC<{
   project: DigitalMarketingProject;
   index: number;
 }> = ({ project, index }) => {
-  const isMeta = project.id.includes('meta');
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
       className="flex h-full"
     >
       <GlassCard className="group flex flex-col h-full w-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)]/45 hover:bg-[var(--surface)] hover:border-[#A855F7]/40 transition-all duration-500 hover:shadow-2xl hover:shadow-[#A855F7]/10 text-left">
@@ -61,23 +59,14 @@ const MarketingCaseStudyCard: React.FC<{
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[10px] font-mono font-bold uppercase tracking-wider text-white">
-              {isMeta ? (
-                <MetaBrandIcon className="w-4 h-4" />
-              ) : (
-                <Search size={13} className="text-[#38BDF8]" />
-              )}
+              <MetaBrandIcon className="w-4 h-4" />
               <span>{project.badge}</span>
             </div>
 
-            {project.reportingPeriod ? (
+            {project.reportingPeriod && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/35 text-[10px] font-mono font-semibold text-purple-100">
                 <Calendar size={11} className="text-[#C084FC]" />
-                <span>{project.reportingPeriod}</span>
-              </div>
-            ) : (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[10px] font-mono font-semibold text-cyan-100">
-                <Search size={11} className="text-[#38BDF8]" />
-                <span>Search Advertising</span>
+                <span>Meta Reporting: {project.reportingPeriod}</span>
               </div>
             )}
           </div>
@@ -86,28 +75,69 @@ const MarketingCaseStudyCard: React.FC<{
             <p className="text-[11px] font-mono uppercase tracking-widest text-[#38BDF8] font-bold mb-1.5">
               {project.client} • {project.platform}
             </p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug">
               {project.title}
             </h3>
           </div>
         </div>
 
         {/* Card Body */}
-        <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-6">
-          <div className="space-y-6">
-            {/* Project Overview */}
-            <div>
-              <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-2">
-                <Layers size={13} />
-                <span>Project Overview</span>
-              </h4>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                {project.overview}
-              </p>
+        <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-7">
+          {/* Overview + Role & Platforms */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-2">
+                  <Layers size={13} />
+                  <span>Project Overview</span>
+                </h4>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                  {project.overview}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-3">
+                  <Target size={13} />
+                  <span>Campaign Scope &amp; Objectives</span>
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {project.objectives.map((objective, oIdx) => (
+                    <motion.div
+                      key={oIdx}
+                      whileHover={{ x: 3 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-lighter)]/35 hover:border-[#A855F7]/35 transition-colors"
+                    >
+                      <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#A855F7] to-[#06B6D4] shrink-0" />
+                      <span className="text-xs font-semibold text-[var(--fg)]/90">
+                        {objective}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-3">
+                  <CheckCircle2 size={13} />
+                  <span>Key Responsibilities</span>
+                </h4>
+                <ul className="space-y-2.5">
+                  {project.responsibilities.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed"
+                    >
+                      <CheckCircle2 size={15} className="text-[#A855F7] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Role & Platforms */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="lg:col-span-5 space-y-4">
               <div className="p-4 rounded-2xl border border-[#A855F7]/20 bg-gradient-to-br from-[#A855F7]/[0.08] via-[#6366F1]/[0.05] to-transparent">
                 <h4 className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-1.5">
                   <UserCheck size={13} />
@@ -119,155 +149,145 @@ const MarketingCaseStudyCard: React.FC<{
               </div>
 
               <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-lighter)]/45">
-                <h4 className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest font-bold text-[#06B6D4] mb-2">
+                <h4 className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest font-bold text-[#06B6D4] mb-2.5">
                   <Globe size={13} />
-                  <span>Platforms</span>
+                  <span>Advertising Platforms</span>
                 </h4>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {project.platforms.map((plat, pIdx) => (
                     <span
                       key={pIdx}
-                      className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[var(--surface)] text-[var(--fg)]/85 border border-[var(--border)]"
+                      className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[var(--surface)] text-[var(--fg)]/90 border border-[var(--border)]"
                     >
                       {plat}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
 
-            {/* Campaign Objectives */}
-            <div>
-              <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-3">
-                <Target size={13} />
-                <span>Campaign Objectives</span>
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {project.objectives.map((objective, oIdx) => (
-                  <motion.div
-                    key={oIdx}
-                    whileHover={{ x: 3 }}
-                    transition={{ duration: 0.2 }}
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-lighter)]/35 hover:border-[#A855F7]/35 transition-colors"
-                  >
-                    <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#A855F7] to-[#06B6D4] shrink-0" />
-                    <span className="text-xs font-semibold text-[var(--fg)]/90">
-                      {objective}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Responsibilities */}
-            <div>
-              <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-3">
-                <CheckCircle2 size={13} />
-                <span>Key Responsibilities</span>
-              </h4>
-              <ul className="space-y-2.5">
-                {project.responsibilities.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed"
-                  >
-                    <CheckCircle2 size={15} className="text-[#A855F7] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Tools */}
-            <div>
-              <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-3">
-                <Wrench size={13} />
-                <span>Tools &amp; Analytics</span>
-              </h4>
-              <div className="flex flex-wrap gap-1.5">
-                {project.tools.map((tool, idx) => (
-                  <span
-                    key={idx}
-                    className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[var(--surface-lighter)]/70 text-[var(--fg)]/85 font-medium border border-[var(--border)] hover:border-[#A855F7]/30 transition-colors"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Campaign Results */}
-          <div className="pt-5 border-t border-[var(--border)]">
-            <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#06B6D4] mb-3">
-              <BarChart3 size={13} />
-              <span>Campaign Results &amp; Analysis</span>
-            </h4>
-
-            {project.metrics && project.metrics.length > 0 ? (
-              <div className="space-y-3.5">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {project.metrics.map((metric, mIdx) => (
-                    <motion.div
-                      key={mIdx}
-                      whileHover={{ y: -2 }}
-                      transition={{ duration: 0.2 }}
-                      className="p-3.5 rounded-2xl border border-[var(--border)] hover:border-[#A855F7]/35 bg-gradient-to-br from-[#0e172a]/70 via-[var(--surface-lighter)]/60 to-[#A855F7]/[0.06] transition-colors"
+              <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-lighter)]/35">
+                <h4 className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest font-bold text-[#A855F7] mb-2.5">
+                  <Wrench size={13} />
+                  <span>Tools &amp; Analytics</span>
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tools.map((tool, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[var(--surface)] text-[var(--fg)]/85 font-medium border border-[var(--border)] hover:border-[#A855F7]/30 transition-colors"
                     >
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block mb-1">
-                        {metric.label}
-                      </span>
-                      <span className="text-base sm:text-lg font-extrabold text-[var(--fg)] tracking-tight block">
-                        {metric.value}
-                      </span>
-                      {metric.note && (
-                        <span className="text-[10px] text-[#A855F7] font-medium block mt-0.5">
-                          {metric.note}
-                        </span>
-                      )}
-                    </motion.div>
+                      {tool}
+                    </span>
                   ))}
                 </div>
-
-                {project.trackedKpis && project.trackedKpis.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-bold">
-                      Tracked KPIs:
-                    </span>
-                    {project.trackedKpis.map((kpi, kIdx) => (
-                      <span
-                        key={kIdx}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/25"
-                      >
-                        <TrendingUp size={10} />
-                        {kpi}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  {project.resultsSummary}
-                </p>
               </div>
-            ) : (
-              <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[#0e172a]/60 via-[var(--surface-lighter)]/50 to-[#6366F1]/[0.06] space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/25">
-                    <Search size={10} />
-                    Google Search Campaigns
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/25">
-                    <ShieldCheck size={10} />
-                    Educational Course Promotion
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                  {project.resultsSummary}
-                </p>
-              </div>
-            )}
+            </div>
           </div>
+
+          {/* Platform Breakdown & Verified Campaign Results */}
+          {project.platformBreakdowns && project.platformBreakdowns.length > 0 && (
+            <div className="pt-6 border-t border-[var(--border)]">
+              <h4 className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-bold text-[#06B6D4] mb-4">
+                <BarChart3 size={13} />
+                <span>Platform Execution &amp; Verified Campaign Statistics</span>
+              </h4>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {project.platformBreakdowns.map((plat, bIdx) => {
+                  const isMetaBlock = plat.name.toLowerCase().includes('meta');
+                  return (
+                    <div
+                      key={bIdx}
+                      className="p-5 rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[#0e172a]/70 via-[var(--surface-lighter)]/50 to-[#A855F7]/[0.05] flex flex-col justify-between gap-4"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-9 h-9 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                              {isMetaBlock ? (
+                                <MetaBrandIcon className="w-5 h-5" />
+                              ) : (
+                                <Search size={16} className="text-[#38BDF8]" />
+                              )}
+                            </div>
+                            <div>
+                              <h5 className="text-sm font-extrabold text-[var(--fg)]">
+                                {plat.name}
+                              </h5>
+                              <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                                {plat.subtitle}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <ul className="space-y-1.5 mb-4">
+                          {plat.highlights.map((hl, hIdx) => (
+                            <li
+                              key={hIdx}
+                              className="flex items-start gap-2 text-xs text-[var(--fg)]/85 leading-relaxed"
+                            >
+                              <CheckCircle2
+                                size={13}
+                                className={`shrink-0 mt-0.5 ${isMetaBlock ? 'text-[#A855F7]' : 'text-[#06B6D4]'}`}
+                              />
+                              <span>{hl}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {plat.metrics && plat.metrics.length > 0 ? (
+                        <div className="space-y-3 pt-3 border-t border-[var(--border)]">
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            {plat.metrics.map((metric, mIdx) => (
+                              <div
+                                key={mIdx}
+                                className="p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/80"
+                              >
+                                <span className="text-[9px] font-mono uppercase tracking-wider text-[var(--text-muted)] block mb-0.5">
+                                  {metric.label}
+                                </span>
+                                <span className="text-sm sm:text-base font-extrabold text-[var(--fg)] tracking-tight block">
+                                  {metric.value}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {plat.trackedKpis && plat.trackedKpis.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-bold">
+                                Tracked KPIs:
+                              </span>
+                              {plat.trackedKpis.map((kpi, kIdx) => (
+                                <span
+                                  key={kIdx}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#06B6D4]/10 text-[#06B6D4] border border-[#06B6D4]/25"
+                                >
+                                  <TrendingUp size={10} />
+                                  {kpi}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="pt-3 border-t border-[var(--border)] flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                          <ShieldCheck size={14} className="text-[#06B6D4] shrink-0" />
+                          <span>{plat.note}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed mt-4">
+                {project.resultsSummary}
+              </p>
+            </div>
+          )}
         </div>
       </GlassCard>
     </motion.div>
@@ -299,7 +319,7 @@ const DigitalMarketingProjects: React.FC = () => {
             </h2>
             <div className="h-1 w-16 bg-gradient-to-r from-[#A855F7] to-[#06B6D4] rounded-full mt-4" />
             <p className="text-xs sm:text-sm text-[var(--text-muted)] max-w-2xl mt-4 leading-relaxed">
-              Independent paid advertising case studies alongside my Web Development Projects — covering Meta Ads and Google Search campaign setup, targeting, optimization, and performance analysis.
+              Independent paid advertising case study alongside my Web Development Projects — covering Meta Ads Manager and Google Search campaigns, targeting, budget management, and performance analysis.
             </p>
           </div>
 
@@ -309,13 +329,13 @@ const DigitalMarketingProjects: React.FC = () => {
               {portfolioData.name}
             </span>
             <span className="text-[11px] font-mono text-[#A855F7] font-semibold">
-              Frontend Developer | React.js | JavaScript | Digital Marketing
+              {portfolioData.headline}
             </span>
           </div>
         </div>
 
-        {/* Two Separate Case Study Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        {/* Case Study Grid */}
+        <div className={caseStudies.length === 1 ? 'grid grid-cols-1 gap-8' : 'grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch'}>
           {caseStudies.map((project, index) => (
             <MarketingCaseStudyCard
               key={project.id}

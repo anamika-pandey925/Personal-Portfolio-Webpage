@@ -25,8 +25,8 @@ const About: React.FC = () => {
       bg: 'bg-[#06B6D4]/10'
     },
     {
-      title: 'React Developer',
-      subtitle: 'React.js, TypeScript & Tailwind',
+      title: 'Digital Marketing',
+      subtitle: 'Meta Ads & Google Search Ads',
       icon: Atom,
       color: 'text-[#8B5CF6]',
       border: 'hover:border-[#8B5CF6]/40',
@@ -146,10 +146,10 @@ const About: React.FC = () => {
 
             <div className="space-y-4 text-[var(--text-muted)] text-sm sm:text-base leading-relaxed font-normal mb-8">
               <p>
-                I am an <strong className="text-[var(--fg)] font-semibold">MCA graduate</strong> specializing in modern frontend engineering, interactive user interfaces, and responsive web applications. My foundation bridges algorithmic problem-solving with creative frontend engineering.
+                {about.bio}
               </p>
               <p>
-                From interactive client platforms like <strong className="text-[var(--fg)] font-semibold">Step Up Dance Academy</strong> to scalable mobile applications like <strong className="text-[var(--fg)] font-semibold">MithilaKitchen</strong>, I build solutions with React.js, TypeScript, Tailwind CSS, and modern API integrations. I've also recently gained practical experience in <strong className="text-[var(--fg)] font-semibold">Meta Ads</strong> (Facebook & Instagram advertising), extending my capabilities into digital marketing.
+                From live client websites like <strong className="text-[var(--fg)] font-semibold">Headway Institute</strong> and <strong className="text-[var(--fg)] font-semibold">Step Up Dance Academy</strong> to mobile applications like <strong className="text-[var(--fg)] font-semibold">MithilaKitchen</strong>, I build clean, responsive frontend interfaces while also managing <strong className="text-[var(--fg)] font-semibold">Meta Ads</strong> and <strong className="text-[var(--fg)] font-semibold">Google Search Ads</strong> campaigns.
               </p>
             </div>
 

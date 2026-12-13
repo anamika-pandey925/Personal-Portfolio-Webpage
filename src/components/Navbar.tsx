@@ -28,8 +28,9 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
     { id: 'skills', name: 'Skills' },
     { id: 'experience', name: 'Experience' },
     { id: 'projects', name: 'Projects' },
+    { id: 'digital-marketing-projects', name: 'Marketing' },
+    { id: 'certifications', name: 'Certificates' },
     { id: 'education', name: 'Education' },
-    { id: 'certifications', name: 'Certifications' },
     { id: 'contact', name: 'Contact' },
   ];
 
@@ -81,7 +82,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
                 <button
                   key={link.id}
                   onClick={() => handleLinkClick(link.id)}
-                  className={`relative text-xs font-semibold tracking-wide transition-all px-3.5 py-1.5 rounded-full focus:outline-none select-none ${
+                  className={`relative text-xs font-semibold tracking-wide transition-all px-2.5 xl:px-3.5 py-1.5 rounded-full focus:outline-none select-none ${
                     isActive ? 'text-white font-bold' : 'text-[var(--text-muted)] hover:text-[var(--fg)]'
                   }`}
                 >

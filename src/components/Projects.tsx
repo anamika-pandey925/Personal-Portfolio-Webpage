@@ -119,7 +119,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A855F7] hover:text-[#C084FC] transition-colors uppercase tracking-wider"
               >
-                <span>Explore Project</span>
+                <span>{project.live.includes('github.com') ? 'View App Repo' : 'Live Demo'}</span>
                 <ArrowUpRight size={14} />
               </a>
 
@@ -167,7 +167,7 @@ const Projects: React.FC = () => {
               <span>04 // PORTFOLIO</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--fg)] tracking-tight">
-              Featured Work &amp; Projects
+              Web Development Projects
             </h2>
             <div className="h-1 w-16 bg-gradient-to-r from-[#A855F7] to-[#06B6D4] rounded-full mt-4" />
           </div>

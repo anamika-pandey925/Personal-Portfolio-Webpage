@@ -73,20 +73,56 @@ const ExperienceNode: React.FC<{ item: ExperienceItem; index: number }> = ({ ite
         </p>
 
         {/* Responsibilities list */}
-        {item.responsibilities && item.responsibilities.length > 0 && (
-          <div className="mb-6 space-y-2">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] font-bold mb-2">
-              Key Contributions //
-            </h4>
-            <ul className="space-y-2">
-              {item.responsibilities.map((resp, rIdx) => (
-                <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed">
-                  <CheckCircle2 size={15} className="text-[#A855F7] shrink-0 mt-0.5" />
-                  <span>{resp}</span>
-                </li>
-              ))}
-            </ul>
+        {item.websiteResponsibilities || item.marketingResponsibilities ? (
+          <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {item.websiteResponsibilities && item.websiteResponsibilities.length > 0 && (
+              <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-lighter)]/30">
+                <h4 className="text-xs font-mono uppercase tracking-widest text-[#06B6D4] font-bold mb-3">
+                  Website Development //
+                </h4>
+                <ul className="space-y-2">
+                  {item.websiteResponsibilities.map((resp, rIdx) => (
+                    <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed">
+                      <CheckCircle2 size={14} className="text-[#06B6D4] shrink-0 mt-0.5" />
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {item.marketingResponsibilities && item.marketingResponsibilities.length > 0 && (
+              <div className="p-4 rounded-2xl border border-[#A855F7]/20 bg-[#A855F7]/[0.04]">
+                <h4 className="text-xs font-mono uppercase tracking-widest text-[#A855F7] font-bold mb-3">
+                  Digital Marketing //
+                </h4>
+                <ul className="space-y-2">
+                  {item.marketingResponsibilities.map((resp, rIdx) => (
+                    <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed">
+                      <CheckCircle2 size={14} className="text-[#A855F7] shrink-0 mt-0.5" />
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
+        ) : (
+          item.responsibilities && item.responsibilities.length > 0 && (
+            <div className="mb-6 space-y-2">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] font-bold mb-2">
+                Key Contributions //
+              </h4>
+              <ul className="space-y-2">
+                {item.responsibilities.map((resp, rIdx) => (
+                  <li key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--fg)]/85 leading-relaxed">
+                    <CheckCircle2 size={15} className="text-[#A855F7] shrink-0 mt-0.5" />
+                    <span>{resp}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
         )}
 
         {/* Technologies Used Badges */}

@@ -1,7 +1,338 @@
+import { jsPDF } from 'jspdf';
 import { portfolioData } from '../data/portfolioData';
 
+const PAGE_W = 210;
+const PAGE_H = 297;
+const MARGIN_X = 14;
+const MARGIN_TOP = 14;
+const MARGIN_BOTTOM = 13;
+const CONTENT_W = PAGE_W - MARGIN_X * 2;
+
+const COLOR_NAVY: [number, number, number] = [30, 58, 138];
+const COLOR_DARK: [number, number, number] = [15, 23, 42];
+const COLOR_BODY: [number, number, number] = [30, 41, 59];
+const COLOR_MUTED: [number, number, number] = [71, 85, 105];
+const COLOR_LINK: [number, number, number] = [2, 132, 199];
+const COLOR_RULE: [number, number, number] = [203, 213, 225];
+
+const sanitizePdfText = (text: string): string => text.replace(/₹/g, 'INR ');
+
+export const buildResumePDFDocument = (): jsPDF => {
+  const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+  const { name, headline, contact, socialLinks, skills, internships, projects, certificates, education } = portfolioData;
+
+  let y = MARGIN_TOP;
+
+  const ensureSpace = (neededMm: number) => {
+    if (y + neededMm > PAGE_H - MARGIN_BOTTOM) {
+      pdf.addPage();
+      y = MARGIN_TOP;
+    }
+  };
+
+  const drawSectionHeader = (title: string) => {
+    ensureSpace(11);
+    y += 2.2;
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(10);
+    pdf.setTextColor(...COLOR_NAVY);
+    pdf.text(title.toUpperCase(), MARGIN_X, y);
+    y += 1.4;
+    pdf.setDrawColor(...COLOR_NAVY);
+    pdf.setLineWidth(0.45);
+    pdf.line(MARGIN_X, y, PAGE_W - MARGIN_X, y);
+    y += 4;
+  };
+
+  const drawWrappedText = (
+    text: string,
+    x: number,
+    maxW: number,
+    fontSize: number,
+    color: [number, number, number],
+    fontStyle: 'normal' | 'bold' = 'normal',
+    lineHeightMm = 3.9
+  ) => {
+    const cleanText = sanitizePdfText(text);
+    pdf.setFont('helvetica', fontStyle);
+    pdf.setFontSize(fontSize);
+    pdf.setTextColor(...color);
+    const lines = pdf.splitTextToSize(cleanText, maxW) as string[];
+    for (const line of lines) {
+      ensureSpace(lineHeightMm + 1);
+      pdf.text(line, x, y);
+      y += lineHeightMm;
+    }
+  };
+
+  const drawInlineLinksRow = (items: { label: string; url?: string }[]) => {
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.2);
+    let cursorX = MARGIN_X;
+    const rowHeight = 4;
+
+    items.forEach((item, idx) => {
+      const sepText = idx < items.length - 1 ? '  |  ' : '';
+      const labelW = pdf.getTextWidth(item.label);
+      const sepW = sepText ? pdf.getTextWidth(sepText) : 0;
+
+      if (cursorX + labelW > PAGE_W - MARGIN_X) {
+        y += rowHeight;
+        cursorX = MARGIN_X;
+      }
+
+      if (item.url) {
+        pdf.setTextColor(...COLOR_LINK);
+        pdf.textWithLink(item.label, cursorX, y, { url: item.url });
+      } else {
+        pdf.setTextColor(...COLOR_MUTED);
+        pdf.text(item.label, cursorX, y);
+      }
+      cursorX += labelW;
+
+      if (sepText) {
+        pdf.setTextColor(...COLOR_RULE);
+        pdf.text(sepText, cursorX, y);
+        cursorX += sepW;
+      }
+    });
+    y += 4.5;
+  };
+
+  // ── HEADER ──────────────────────────────────────────────────────────────────
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(19);
+  pdf.setTextColor(...COLOR_NAVY);
+  pdf.text(name, MARGIN_X, y);
+  y += 5.5;
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(9.2);
+  pdf.setTextColor(...COLOR_DARK);
+  pdf.text(headline, MARGIN_X, y);
+  y += 4.6;
+
+  drawInlineLinksRow([
+    { label: contact.location },
+    { label: contact.phone },
+    { label: contact.email, url: `mailto:${contact.email}` },
+    { label: 'Portfolio', url: 'https://anamika-portfolio-navy.vercel.app' },
+    { label: 'LinkedIn', url: socialLinks.linkedin },
+    { label: 'GitHub', url: socialLinks.github },
+  ]);
+
+  // ── 1. PROFESSIONAL SUMMARY ─────────────────────────────────────────────────
+  drawSectionHeader('Professional Summary');
+  drawWrappedText(portfolioData.about.bio, MARGIN_X, CONTENT_W, 8.7, COLOR_BODY, 'normal', 3.9);
+  y += 0.8;
+
+  // ── 2. TECHNICAL SKILLS ─────────────────────────────────────────────────────
+  drawSectionHeader('Technical Skills');
+  const skillGroups: { label: string; category: string }[] = [
+    { label: 'Frontend Development', category: 'Frontend Development' },
+    { label: 'Digital Marketing', category: 'Digital Marketing' },
+    { label: 'Tools & Platforms', category: 'Tools' },
+    { label: 'Other Skills', category: 'Other' },
+  ];
+
+  for (const group of skillGroups) {
+    const items = skills
+      .filter((s) => s.category === group.category)
+      .map((s) => s.name)
+      .join(', ');
+    if (!items) continue;
+
+    ensureSpace(5);
+    const labelText = `${group.label}: `;
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.6);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(labelText, MARGIN_X, y);
+    const labelW = pdf.getTextWidth(labelText);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setTextColor(...COLOR_BODY);
+    const wrapped = pdf.splitTextToSize(items, CONTENT_W - labelW) as string[];
+    wrapped.forEach((line, i) => {
+      if (i > 0) {
+        y += 3.8;
+        ensureSpace(4.5);
+      }
+      pdf.text(line, MARGIN_X + (i === 0 ? labelW : 0), y);
+    });
+    y += 4.2;
+  }
+
+  // ── 3. WORK EXPERIENCE ──────────────────────────────────────────────────────
+  drawSectionHeader('Work Experience');
+  for (const exp of internships) {
+    ensureSpace(14);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9.4);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(exp.role, MARGIN_X, y);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.4);
+    pdf.setTextColor(...COLOR_MUTED);
+    const periodW = pdf.getTextWidth(exp.period);
+    pdf.text(exp.period, PAGE_W - MARGIN_X - periodW, y);
+    y += 3.9;
+
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.5);
+    pdf.setTextColor(...COLOR_LINK);
+    pdf.text(`${exp.company}  |  ${exp.location}  |  ${exp.type}`, MARGIN_X, y);
+    y += 3.8;
+
+    const bullets =
+      exp.websiteResponsibilities || exp.marketingResponsibilities
+        ? [
+            ...(exp.websiteResponsibilities
+              ? [`Website Development: ${exp.websiteResponsibilities.join('; ')}.`]
+              : []),
+            ...(exp.marketingResponsibilities
+              ? [`Digital Marketing: ${exp.marketingResponsibilities.join('; ')}.`]
+              : []),
+          ]
+        : exp.responsibilities;
+
+    for (const bullet of bullets) {
+      drawWrappedText(`• ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.3, COLOR_BODY, 'normal', 3.7);
+    }
+
+    if (exp.technologies.length > 0) {
+      drawWrappedText(
+        `Tools: ${exp.technologies.join(', ')}`,
+        MARGIN_X + 2,
+        CONTENT_W - 2,
+        8,
+        COLOR_MUTED,
+        'normal',
+        3.5
+      );
+    }
+    y += 1.6;
+  }
+
+  // ── 4. LIVE WEBSITE & DEVELOPMENT PROJECTS ──────────────────────────────────
+  drawSectionHeader('Projects');
+  for (const proj of projects) {
+    ensureSpace(14);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9.2);
+    pdf.setTextColor(...COLOR_DARK);
+    const titleStr = `${proj.title}${proj.subtitle ? ` – ${proj.subtitle}` : ''}`;
+    pdf.text(titleStr, MARGIN_X, y);
+
+    const hasLiveSite = proj.live && !proj.live.includes('github.com');
+    const linkLabel = hasLiveSite ? 'LIVE DEMO' : 'GitHub';
+    const linkUrl = hasLiveSite ? proj.live : proj.github;
+    if (linkUrl) {
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8.2);
+      pdf.setTextColor(...COLOR_LINK);
+      const lw = pdf.getTextWidth(linkLabel);
+      pdf.textWithLink(linkLabel, PAGE_W - MARGIN_X - lw, y, { url: linkUrl });
+    }
+    y += 3.8;
+
+    if (hasLiveSite) {
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      pdf.setTextColor(...COLOR_LINK);
+      pdf.textWithLink(`Live Demo: ${proj.live}`, MARGIN_X + 2, y, { url: proj.live });
+      y += 3.5;
+    }
+
+    drawWrappedText(
+      `Tech: ${(proj.technology ?? proj.tech).join(', ')} — ${proj.description}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      8.2,
+      COLOR_BODY,
+      'normal',
+      3.6
+    );
+    y += 1.2;
+  }
+
+  // ── 5. DIGITAL MARKETING CASE STUDY ─────────────────────────────────────────
+  const dm = portfolioData.digitalMarketingProjects[0];
+  if (dm) {
+    drawSectionHeader('Digital Marketing Case Study');
+    ensureSpace(14);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9.2);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(`${dm.title} (${dm.platforms.join(' & ')})`, MARGIN_X, y);
+    y += 3.8;
+    drawWrappedText(dm.resultsSummary, MARGIN_X + 2, CONTENT_W - 2, 8.2, COLOR_BODY, 'normal', 3.7);
+    y += 1.2;
+  }
+
+  // ── 6. CERTIFICATIONS ───────────────────────────────────────────────────────
+  drawSectionHeader('Certifications');
+  for (const cert of certificates) {
+    ensureSpace(6);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.6);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(`• ${cert.title}`, MARGIN_X, y);
+
+    const rightText = `${cert.organization} | ${cert.date}`;
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.2);
+    pdf.setTextColor(...COLOR_MUTED);
+    const rw = pdf.getTextWidth(rightText);
+    pdf.text(rightText, PAGE_W - MARGIN_X - rw, y);
+    y += 3.8;
+
+    if (cert.skillsCovered && cert.skillsCovered.length > 0) {
+      drawWrappedText(
+        `Skills covered: ${cert.skillsCovered.join(' ')}`,
+        MARGIN_X + 3,
+        CONTENT_W - 3,
+        8,
+        COLOR_MUTED,
+        'normal',
+        3.5
+      );
+    }
+  }
+  y += 1;
+
+  // ── 7. EDUCATION ────────────────────────────────────────────────────────────
+  drawSectionHeader('Education');
+  for (const edu of education) {
+    ensureSpace(9);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(8.8);
+    pdf.setTextColor(...COLOR_DARK);
+    pdf.text(edu.degree, MARGIN_X, y);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.2);
+    pdf.setTextColor(...COLOR_MUTED);
+    const pw = pdf.getTextWidth(edu.period);
+    pdf.text(edu.period, PAGE_W - MARGIN_X - pw, y);
+    y += 3.7;
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.2);
+    pdf.setTextColor(...COLOR_BODY);
+    pdf.text(
+      `${edu.institution}  |  ${edu.location}${edu.cgpa ? `  |  CGPA: ${edu.cgpa}` : ''}`,
+      MARGIN_X,
+      y
+    );
+    y += 4.3;
+  }
+
+  return pdf;
+};
+
 export const generateResumePDF = async (_templateId: string = 'modern'): Promise<void> => {
-  // ── Toast Loader ──────────────────────────────────────────────────────────
   const toast = document.createElement('div');
   toast.className =
     'fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-2xl border backdrop-blur-xl shadow-2xl bg-indigo-950/95 border-indigo-500/30 text-indigo-200 transition-all duration-300';
@@ -21,256 +352,9 @@ export const generateResumePDF = async (_templateId: string = 'modern'): Promise
   document.body.appendChild(toast);
 
   try {
-    const [jsPDFModule, html2canvasModule] = await Promise.all([
-      import('jspdf'),
-      import('html2canvas'),
-    ]);
-    const jsPDF = jsPDFModule.jsPDF;
-    const html2canvas = html2canvasModule.default;
+    const pdf = buildResumePDFDocument();
+    pdf.save(`${portfolioData.name.replace(/\s+/g, '_')}_Resume.pdf`);
 
-    // ── Pull live data from portfolioData ────────────────────────────────────
-    const { name, role, contact, socialLinks, skills, internships, projects, certificates, education } = portfolioData;
-
-    // ── Derived skill groups from portfolioData.skills ───────────────────────
-    const frontendSkills = skills.filter(s => s.category === 'Frontend').map(s => s.name).join(', ');
-    const uiSkills      = skills.filter(s => s.category === 'UI / Styling').map(s => s.name).join(', ');
-    const backendSkills = skills.filter(s => s.category === 'Backend / Services').map(s => s.name).join(', ');
-    const toolSkills    = skills.filter(s => s.category === 'Tools').map(s => s.name).join(', ');
-
-    // ── Helper: escape HTML special chars ───────────────────────────────────
-    const esc = (str: string) =>
-      str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-    // ── A4 page style ────────────────────────────────────────────────────────
-    const pageStyle = `
-      width: 794px;
-      height: 1123px;
-      padding: 44px 48px;
-      background-color: #ffffff;
-      color: #0f172a;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      box-sizing: border-box;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      overflow: hidden;
-    `;
-
-    // ── Section header HTML ──────────────────────────────────────────────────
-    const makeSectionHeader = (title: string) => `
-      <div style="border-bottom: 1.5px solid #0f172a; padding-bottom: 2px; margin-top: 13px; margin-bottom: 8px;">
-        <h2 style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0f172a; margin: 0;">${title}</h2>
-      </div>
-    `;
-
-    // ── Build project entry HTML ─────────────────────────────────────────────
-    const makeProjectEntry = (p: typeof projects[0]) => {
-      const techLine = (p.technology ?? p.tech ?? []).join(', ');
-      const desc = p.solution ?? p.description;
-      return `
-        <div>
-          <div style="font-size: 10px; font-weight: 700; color: #0f172a; margin-bottom: 1px;">
-            ${esc(p.title)}${p.subtitle ? ` – ${esc(p.subtitle)}` : ''}
-          </div>
-          <div style="font-size: 8.5px; font-weight: 700; color: #0284c7; margin-bottom: 2px;">
-            Tech Stack: ${esc(techLine)}
-          </div>
-          <p style="font-size: 9px; line-height: 1.45; color: #1e293b; margin: 0; font-weight: 400;">
-            ${esc(desc)}
-          </p>
-        </div>
-      `;
-    };
-
-    // ── Build experience entry HTML ──────────────────────────────────────────
-    const makeExpEntry = (exp: typeof internships[0]) => `
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px;">
-          <span style="font-size: 10.5px; font-weight: 700; color: #0f172a;">${esc(exp.role)}</span>
-          <span style="font-size: 9px; font-weight: 500; color: #475569;">${esc(exp.period)}</span>
-        </div>
-        <div style="font-size: 9px; font-weight: 700; color: #0284c7; margin-bottom: 2px;">
-          ${esc(exp.company)} · ${esc(exp.location)}
-        </div>
-        <ul style="margin: 0; padding-left: 14px; font-size: 9px; line-height: 1.45; color: #1e293b; font-weight: 400;">
-          ${exp.responsibilities.map(r => `<li>${esc(r)}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-
-    // ── Build cert entry HTML ────────────────────────────────────────────────
-    const makeCertEntry = (c: typeof certificates[0]) => `
-      <div style="display: flex; justify-content: space-between; align-items: baseline;">
-        <span style="font-weight: 600; color: #0f172a; font-size: 9.5px;">${esc(c.title)}</span>
-        <span style="color: #475569; font-weight: 500; font-size: 9px;">${esc(c.organization)} | ${esc(c.date)}</span>
-      </div>
-    `;
-
-    // ── Build education entry HTML ────────────────────────────────────────────
-    const makeEduEntry = (e: typeof education[0]) => `
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <span style="font-weight: 700; color: #0f172a; font-size: 9.5px;">${esc(e.degree)}</span>
-          <span style="font-weight: 600; color: #475569; font-size: 9px;">${esc(e.period)}</span>
-        </div>
-        <div style="color: #475569; font-weight: 500; margin-top: 1px; font-size: 9px;">
-          ${esc(e.institution)}${e.cgpa ? ` | CGPA ${esc(e.cgpa)}` : ''}
-        </div>
-      </div>
-    `;
-
-    // ── Contact line ─────────────────────────────────────────────────────────
-    const sep = `<span style="color: #cbd5e1;">|</span>`;
-    const linkedinHandle = socialLinks.linkedin.replace('https://www.linkedin.com/in/', 'linkedin.com/in/');
-    const githubHandle   = socialLinks.github.replace('https://github.com/', 'github.com/');
-    const leetcodeHandle = socialLinks.leetcode.replace('https://leetcode.com/u/', 'leetcode.com/u/');
-
-    // ── Projects split for page layout ────────────────────────────────────────
-    // Page 1 shows top 4 projects, Page 2 shows the rest
-    const page1Projects = projects.slice(0, 4);
-    const page2Projects = projects.slice(4);
-
-    // Sort internships: Freelance first (shows longest tenure), then rest by period descending
-    const sortedInternships = [...internships].sort((a, b) => {
-      if (a.type === 'Freelance') return -1;
-      if (b.type === 'Freelance') return 1;
-      return 0;
-    });
-
-    // ── Offscreen wrapper ────────────────────────────────────────────────────
-    const resumeWrapper = document.createElement('div');
-    resumeWrapper.style.cssText = `
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      z-index: -9999;
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    `;
-
-    // ════════════════════════════════════════════════════════════════════════
-    // PAGE 1
-    // ════════════════════════════════════════════════════════════════════════
-    const page1 = document.createElement('div');
-    page1.className = 'resume-page';
-    page1.style.cssText = pageStyle;
-    page1.innerHTML = `
-      <!-- HEADER (from portfolioData.contact & socialLinks) -->
-      <header style="margin-bottom: 2px;">
-        <h1 style="font-size: 26px; font-weight: 800; color: #1e3a8a; letter-spacing: -0.01em; margin: 0 0 2px 0; line-height: 1.1;">
-          ${esc(name)}
-        </h1>
-        <p style="font-size: 11px; font-weight: 700; color: #0284c7; letter-spacing: 0.08em; margin: 0 0 7px 0; text-transform: uppercase;">
-          ${esc(role)}
-        </p>
-        <div style="font-size: 9px; line-height: 1.6; color: #0284c7; font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
-          <span style="color: #475569;">${esc(contact.location)}</span> ${sep}
-          <span>${esc(contact.phone)}</span> ${sep}
-          <span>${esc(contact.email)}</span> ${sep}
-          <span>${esc(linkedinHandle)}</span> ${sep}
-          <span>${esc(githubHandle)}</span> ${sep}
-          <span>${esc(leetcodeHandle)}</span>
-        </div>
-      </header>
-
-      <!-- 1. PROFESSIONAL SUMMARY -->
-      ${makeSectionHeader('PROFESSIONAL SUMMARY')}
-      <p style="font-size: 9.5px; line-height: 1.55; color: #1e293b; margin: 0; font-weight: 400; text-align: justify;">
-        ${esc(portfolioData.about.bio)} ${esc(portfolioData.about.details)}
-      </p>
-
-      <!-- 2. TECHNICAL SKILLS (from portfolioData.skills) -->
-      ${makeSectionHeader('TECHNICAL SKILLS')}
-      <div style="display: flex; flex-direction: column; gap: 4px; font-size: 9.5px;">
-        <div style="display: flex; align-items: baseline;">
-          <span style="width: 170px; font-weight: 700; color: #0f172a; flex-shrink: 0;">Languages &amp; Core</span>
-          <span style="color: #1e293b; font-weight: 400;">${esc(frontendSkills)}</span>
-        </div>
-        <div style="display: flex; align-items: baseline;">
-          <span style="width: 170px; font-weight: 700; color: #0f172a; flex-shrink: 0;">UI / Styling</span>
-          <span style="color: #1e293b; font-weight: 400;">${esc(uiSkills)}</span>
-        </div>
-        <div style="display: flex; align-items: baseline;">
-          <span style="width: 170px; font-weight: 700; color: #0f172a; flex-shrink: 0;">Backend / Services</span>
-          <span style="color: #1e293b; font-weight: 400;">${esc(backendSkills)}</span>
-        </div>
-        <div style="display: flex; align-items: baseline;">
-          <span style="width: 170px; font-weight: 700; color: #0f172a; flex-shrink: 0;">Tools &amp; Platforms</span>
-          <span style="color: #1e293b; font-weight: 400;">${esc(toolSkills)}, Netlify, Vercel</span>
-        </div>
-        <div style="display: flex; align-items: baseline;">
-          <span style="width: 170px; font-weight: 700; color: #0f172a; flex-shrink: 0;">Concepts</span>
-          <span style="color: #1e293b; font-weight: 400;">REST API Integration, Component-Based Architecture, Cross-Browser Compatibility, Performance Optimization, Accessibility (a11y)</span>
-        </div>
-      </div>
-
-      <!-- 3. EXPERIENCE (from portfolioData.internships) -->
-      ${makeSectionHeader('EXPERIENCE')}
-      <div style="display: flex; flex-direction: column; gap: 9px;">
-        ${sortedInternships.map(makeExpEntry).join('')}
-      </div>
-
-      <!-- 4. PROJECTS — Page 1 (top 4 from portfolioData.projects) -->
-      ${makeSectionHeader('PROJECTS')}
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        ${page1Projects.map(makeProjectEntry).join('')}
-      </div>
-    `;
-
-    // ════════════════════════════════════════════════════════════════════════
-    // PAGE 2
-    // ════════════════════════════════════════════════════════════════════════
-    const page2 = document.createElement('div');
-    page2.className = 'resume-page';
-    page2.style.cssText = pageStyle;
-    page2.innerHTML = `
-      <!-- Continued PROJECTS (remaining from portfolioData.projects) -->
-      ${page2Projects.length > 0 ? `
-      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px;">
-        ${page2Projects.map(makeProjectEntry).join('')}
-      </div>` : ''}
-
-      <!-- CERTIFICATIONS (from portfolioData.certificates) -->
-      ${makeSectionHeader('CERTIFICATIONS')}
-      <div style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;">
-        ${certificates.map(makeCertEntry).join('')}
-      </div>
-
-      <!-- EDUCATION (from portfolioData.education) -->
-      ${makeSectionHeader('EDUCATION')}
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        ${education.map(makeEduEntry).join('')}
-      </div>
-    `;
-
-    // ── Render & export PDF ───────────────────────────────────────────────────
-    resumeWrapper.appendChild(page1);
-    resumeWrapper.appendChild(page2);
-    document.body.appendChild(resumeWrapper);
-
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const pages = resumeWrapper.querySelectorAll<HTMLElement>('.resume-page');
-
-    for (let i = 0; i < pages.length; i++) {
-      if (i > 0) pdf.addPage();
-      const canvas = await html2canvas(pages[i], {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: 794,
-        height: 1123,
-      });
-      const imgData = canvas.toDataURL('image/png');
-      pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
-    }
-
-    pdf.save(`${name.replace(/\s+/g, '_')}_Resume.pdf`);
-    document.body.removeChild(resumeWrapper);
-
-    // ── Success toast ─────────────────────────────────────────────────────────
     toast.className =
       'fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-2xl border backdrop-blur-xl shadow-2xl bg-emerald-950/95 border-emerald-500/30 text-emerald-200 transition-all duration-300';
     toast.innerHTML = `
@@ -279,11 +363,10 @@ export const generateResumePDF = async (_templateId: string = 'modern'): Promise
       </div>
       <div class="flex flex-col text-left">
         <span class="text-[9px] uppercase font-black tracking-widest opacity-50">System Action</span>
-        <span class="text-xs font-semibold">Resume downloaded successfully!</span>
+        <span class="text-xs font-semibold">ATS Resume downloaded successfully!</span>
       </div>
     `;
     setTimeout(() => toast.remove(), 4000);
-
   } catch (error) {
     console.error('PDF Generation Error:', error);
     toast.className =

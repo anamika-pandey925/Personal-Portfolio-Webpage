@@ -78,7 +78,7 @@ const AppContent: React.FC = () => {
 
   // Section observer to update active section in Navbar
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'github-stats', 'education', 'certifications', 'contact'];
+    const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'digital-marketing-projects', 'certifications', 'education', 'github-stats', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 200;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -160,12 +160,12 @@ const AppContent: React.FC = () => {
 
         <DigitalMarketingProjects />
 
-        <GithubStats />
-        
-        <Education />
-        
         <Certificates />
-        
+
+        <Education />
+
+        <GithubStats />
+
         <Contact />
       </main>
 

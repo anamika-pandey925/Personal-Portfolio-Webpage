@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Code, Cpu, Wrench, Palette, Database, Lock, CheckCircle2, Shield, Layout, Eye, Terminal, Target, BarChart2, Megaphone, Users } from 'lucide-react';
+import { Sparkles, Code, Cpu, Palette, Database, Lock, CheckCircle2, Layout, Eye, Terminal, Target, BarChart2, Megaphone, Users, Search, Globe, FileSpreadsheet, Send } from 'lucide-react';
 import GlassCard from './GlassCard';
-import { portfolioData, SkillItem } from '../data/portfolioData';
+import { portfolioData } from '../data/portfolioData';
 
 // Technology Icon Mapper Component
 const TechIcon: React.FC<{ icon: string; className?: string }> = ({ icon, className = 'w-6 h-6' }) => {
@@ -154,6 +154,24 @@ const TechIcon: React.FC<{ icon: string; className?: string }> = ({ icon, classN
       return <Palette className={`${className} text-[#A334FA]`} />;
     case 'analytics':
       return <BarChart2 className={`${className} text-[#0082FB]`} />;
+    case 'googleads':
+      return <Search className={`${className} text-[#38BDF8]`} />;
+    case 'postman':
+      return <Send className={`${className} text-[#FF6C37]`} />;
+    case 'canva':
+      return <Palette className={`${className} text-[#00C4CC]`} />;
+    case 'excel':
+      return <FileSpreadsheet className={`${className} text-[#217346]`} />;
+    case 'vercel':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L2 20h20L12 2z" />
+        </svg>
+      );
+    case 'netlify':
+      return <Globe className={`${className} text-[#00C7B7]`} />;
+    case 'uiux':
+      return <Palette className={`${className} text-[#A855F7]`} />;
     default:
       return <Code className={className} />;
   }
@@ -163,7 +181,7 @@ const Skills: React.FC = () => {
   const allSkills = portfolioData.skills;
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'Frontend', 'UI / Styling', 'Backend / Services', 'Tools', 'Digital Marketing'];
+  const categories = ['All', 'Frontend Development', 'Digital Marketing', 'Tools', 'Other'];
 
   const filteredSkills = selectedCategory === 'All'
     ? allSkills

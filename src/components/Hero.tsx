@@ -129,8 +129,8 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
               className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--fg)]/80 mb-6 flex items-center gap-3 flex-wrap"
             >
               <span>{role}</span>
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/25">
-                React.js / TypeScript Specialist
+              <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#A855F7]/10 text-[#A855F7] border border-[#A855F7]/25">
+                React.js | JavaScript | Digital Marketing | Meta Ads | Google Ads
               </span>
             </motion.h2>
 
@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
               variants={itemVariants}
               className="text-base sm:text-lg text-[var(--text-muted)] font-normal leading-relaxed mb-8 max-w-2xl"
             >
-              Frontend Developer specializing in building responsive, component-driven web applications with React.js, TypeScript, and Tailwind CSS. Crafting fluid interfaces with precision and clean architecture.
+              {portfolioData.about.bio}
             </motion.p>
 
             {/* Primary Action Buttons */}
@@ -284,14 +284,14 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
                     <span className="text-slate-400">coreStack:</span> [
                   </p>
                   <p className="pl-8 text-[#A855F7]">
-                    'React.js', 'TypeScript', 'Tailwind CSS', 'JavaScript'
+                    'React.js', 'JavaScript (ES6+)', 'Tailwind CSS', 'TypeScript'
                   </p>
                   <p className="pl-4">],</p>
                   <p className="pl-4">
-                    <span className="text-slate-400">strengths:</span> [
+                    <span className="text-slate-400">digitalMarketing:</span> [
                   </p>
                   <p className="pl-8 text-[#38BDF8]">
-                    'Responsive UI', 'Clean Components', 'Performance'
+                    'Meta Ads', 'Google Ads', 'Lead Generation', 'Analytics'
                   </p>
                   <p className="pl-4">],</p>
                   <p className="pl-4">
