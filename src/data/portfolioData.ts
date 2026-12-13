@@ -367,17 +367,22 @@ export const portfolioData = {
       ]
     },
     {
-      role: 'Client Website Developer',
+      role: 'Client Website Developer & Digital Marketing Executive',
       company: 'Headway Institute',
-      period: 'Nov 2026 – Dec 2026',
+      period: 'November 2026 – Present',
       location: 'Bahadurgarh, Haryana',
-      description: 'Designed and developed the official coaching and career guidance web platform (headwayinstitute.co.in) featuring course directories, admission inquiry workflows, gallery, and direct WhatsApp and call support.',
+      description: 'Designed and developed the official coaching and career guidance web platform (headwayinstitute.co.in), alongside managing digital marketing and paid advertising campaigns across Meta Ads and Google Search Ads for educational course promotion.',
       type: 'Client Project',
-      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Firebase'],
+      current: true,
+      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Firebase', 'Meta Ads Manager', 'Google Ads'],
       responsibilities: [
         'Built a responsive educational portal showcasing Classes 6th–12th coaching, NIOS, Polytechnic, Pharmacy, Nursing, and UG/PG programs',
         'Implemented dedicated Courses, Admissions, Gallery, and Contact pages with validated inquiry forms',
-        'Integrated Firebase services along with WhatsApp Enquiry and direct call CTAs for immediate student lead capture'
+        'Integrated Firebase services along with WhatsApp Enquiry and direct call CTAs for immediate student lead capture',
+        'Independently created and managed Meta Ads campaigns across Facebook and Instagram for lead generation and WhatsApp messaging',
+        'Handled audience and location targeting, budget management, ad creatives, and ongoing campaign optimization',
+        'Created and monitored Google Search campaigns for educational course promotion, including search setup and performance analysis',
+        'Tracked and analyzed campaign performance metrics across Meta Ads Manager and Google Ads'
       ]
     },
     {
