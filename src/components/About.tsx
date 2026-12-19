@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Code2, Atom, MapPin, Sparkles, Award, ArrowUpRight, Compass, HeartHandshake } from 'lucide-react';
+import { GraduationCap, Code2, Atom, MapPin, Sparkles } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData } from '../data/portfolioData';
 

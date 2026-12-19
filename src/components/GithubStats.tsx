@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { FolderGit2, Star, Github, ExternalLink, Activity, Loader2, Sparkles, Code2 } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData } from '../data/portfolioData';
@@ -104,7 +103,7 @@ const GithubStats: React.FC = () => {
           <div className="flex flex-col items-start text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[#A855F7] text-[11px] font-mono font-bold tracking-widest uppercase mb-3">
               <Sparkles size={12} />
-              <span>05 // OPEN SOURCE</span>
+              <span>08 // OPEN SOURCE</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--fg)] tracking-tight">
               GitHub Activity &amp; Repositories

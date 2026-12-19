@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Headset, ArrowUp, Mail, Phone, MessageSquare, Send, X, ExternalLink, Sparkles } from 'lucide-react';
+import { Headset, ArrowUp, Mail, Send, X, ExternalLink, Sparkles } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 interface FloatingActionsProps {
@@ -40,7 +40,6 @@ const FloatingActions: React.FC<FloatingActionsProps> = ({ onScrollTop, onContac
 
   const whatsappUrl = portfolioData.socialLinks.whatsapp || `https://wa.me/${portfolioData.contact.phone.replace(/[^0-9]/g, '')}`;
   const emailUrl = `mailto:${portfolioData.contact.email}`;
-  const phoneUrl = `tel:${portfolioData.contact.phone}`;
 
   return (
     <div className="fixed right-5 sm:right-7 bottom-6 sm:bottom-8 z-50 flex flex-col items-center gap-3 select-none">

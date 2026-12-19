@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Github, Linkedin, Terminal, CheckCircle2 } from 'lucide-react';
+import { Download, ArrowRight, Github, Linkedin, Terminal, CheckCircle2, Code2, Megaphone } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { generateResumePDF } from '../utils/resumeGenerator';
+import {
+  downloadFrontendResumePDF,
+  downloadDigitalMarketingResumePDF,
+} from '../utils/resumeGenerator';
 
 // LeetCode SVG Icon
 const LeetCodeIcon: React.FC<{ size?: number; className?: string }> = ({ size = 18, className }) => (
@@ -58,7 +61,7 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
-  const { name, role, contact, socialLinks } = portfolioData;
+  const { name, role, socialLinks } = portfolioData;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -77,7 +80,7 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
       opacity: 1,
       transition: {
         duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   };
@@ -145,25 +148,49 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
             {/* Primary Action Buttons */}
             <motion.div 
               variants={itemVariants}
-              className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto"
+              className="flex flex-col gap-3 mb-10 w-full"
             >
-              {/* View My Work */}
-              <button
-                onClick={onProjectsClick}
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#A855F7]/25 hover:shadow-xl hover:shadow-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none w-full sm:w-auto"
-              >
-                <span>View My Work</span>
-                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3 w-full">
+                {/* View My Work */}
+                <button
+                  onClick={onProjectsClick}
+                  className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white font-bold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#A855F7]/25 hover:shadow-xl hover:shadow-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none w-full sm:w-auto cursor-pointer"
+                >
+                  <span>View My Work</span>
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                </button>
 
-              {/* Download Resume */}
-              <button
-                onClick={() => generateResumePDF('modern')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full border border-[var(--border)] bg-[var(--surface-lighter)]/40 hover:bg-[var(--surface-lighter)] text-[var(--fg)] font-bold text-sm tracking-wide transition-all duration-300 hover:border-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none w-full sm:w-auto"
-              >
-                <Download size={15} className="text-[#A855F7]" />
-                <span>Download Resume</span>
-              </button>
+                {/* Contact Me */}
+                <button
+                  onClick={onContactClick}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[var(--border)] bg-[var(--surface-lighter)]/40 hover:bg-[var(--surface-lighter)] text-[var(--fg)] font-bold text-sm tracking-wide transition-all duration-300 hover:border-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none w-full sm:w-auto cursor-pointer"
+                >
+                  <span>Get In Touch</span>
+                </button>
+              </div>
+
+              {/* Dual Independent Resume Download Buttons */}
+              <div className="flex flex-wrap items-center gap-2.5 w-full">
+                <button
+                  type="button"
+                  onClick={() => downloadFrontendResumePDF()}
+                  className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[#06B6D4]/35 bg-[#06B6D4]/10 hover:bg-gradient-to-r hover:from-[#06B6D4] hover:to-[#2563EB] text-[var(--fg)] hover:text-white font-semibold text-xs tracking-wide transition-all duration-300 hover:border-transparent hover:shadow-lg hover:shadow-[#06B6D4]/25 active:scale-95 focus:outline-none w-full sm:w-auto cursor-pointer"
+                >
+                  <Code2 size={14} className="text-[#06B6D4] group-hover:text-white shrink-0 transition-colors" />
+                  <Download size={13} className="shrink-0" />
+                  <span>Download Frontend Developer Resume</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => downloadDigitalMarketingResumePDF()}
+                  className="group inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-[#A855F7]/35 bg-[#A855F7]/10 hover:bg-gradient-to-r hover:from-[#A855F7] hover:to-[#EC4899] text-[var(--fg)] hover:text-white font-semibold text-xs tracking-wide transition-all duration-300 hover:border-transparent hover:shadow-lg hover:shadow-[#A855F7]/25 active:scale-95 focus:outline-none w-full sm:w-auto cursor-pointer"
+                >
+                  <Megaphone size={14} className="text-[#A855F7] group-hover:text-white shrink-0 transition-colors" />
+                  <Download size={13} className="shrink-0" />
+                  <span>Download Digital Marketing Resume</span>
+                </button>
+              </div>
             </motion.div>
 
             {/* Social Links & Quick Contact */}

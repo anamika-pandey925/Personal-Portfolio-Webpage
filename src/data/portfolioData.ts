@@ -71,6 +71,16 @@ export interface CampaignMetric {
   note?: string;
 }
 
+export interface ProfessionalProfile {
+  id: 'portfolio' | 'x' | 'behance' | 'hashnode' | 'dev' | 'upwork';
+  name: string;
+  handle: string;
+  category: string;
+  description: string;
+  url: string;
+  accentColor: string;
+}
+
 export interface DigitalMarketingProject {
   id: string;
   title: string;
@@ -583,13 +593,76 @@ export const portfolioData = {
   },
 
   socialLinks: {
+    portfolio: 'https://anamika-portfolio-navy.vercel.app/',
     linkedin: 'https://www.linkedin.com/in/anamika-pandey-96598b228/',
     github: 'https://github.com/anamika-pandey925',
     leetcode: 'https://leetcode.com/u/Anamaika/',
     instagram: 'https://www.instagram.com/buildwithanamika/',
     instagramHandle: '@BUILDWITHANAMIKA',
-    whatsapp: 'https://wa.me/918799735545'
+    whatsapp: 'https://wa.me/918799735545',
+    x: 'https://x.com/AnamikaPan93557',
+    behance: 'https://www.behance.net/anamikapandey23',
+    hashnode: 'https://hashnode.com/@anamikapandey',
+    dev: 'https://dev.to/anamikapandey925',
+    upwork: 'https://www.upwork.com/freelancers/~01de3b77f57e70063d'
   },
+
+  professionalProfiles: [
+    {
+      id: 'portfolio',
+      name: 'Portfolio',
+      handle: 'anamika-portfolio-navy.vercel.app',
+      category: 'Personal Website',
+      description: 'Live interactive developer & digital marketing portfolio showcasing client work, case studies, and resumes.',
+      url: 'https://anamika-portfolio-navy.vercel.app/',
+      accentColor: '#06B6D4'
+    },
+    {
+      id: 'x',
+      name: 'X (Twitter)',
+      handle: '@AnamikaPan93557',
+      category: 'Social & Updates',
+      description: 'Sharing frontend development learnings, UI builds, tech insights, and digital project updates.',
+      url: 'https://x.com/AnamikaPan93557',
+      accentColor: '#E2E8F0'
+    },
+    {
+      id: 'behance',
+      name: 'Behance',
+      handle: 'anamikapandey23',
+      category: 'Design & Case Studies',
+      description: 'Visual UI/UX showcases, responsive interface presentations, and creative project case studies.',
+      url: 'https://www.behance.net/anamikapandey23',
+      accentColor: '#1769FF'
+    },
+    {
+      id: 'hashnode',
+      name: 'Hashnode',
+      handle: '@anamikapandey',
+      category: 'Technical Blog',
+      description: 'Long-form engineering articles, React & TypeScript guides, and web architecture notes.',
+      url: 'https://hashnode.com/@anamikapandey',
+      accentColor: '#2962FF'
+    },
+    {
+      id: 'dev',
+      name: 'DEV Community',
+      handle: '@anamikapandey925',
+      category: 'Developer Articles',
+      description: 'Practical frontend tutorials, web development walkthroughs, and community discussions.',
+      url: 'https://dev.to/anamikapandey925',
+      accentColor: '#38BDF8'
+    },
+    {
+      id: 'upwork',
+      name: 'Upwork',
+      handle: 'Freelancer Profile',
+      category: 'Client Freelancing',
+      description: 'Available for freelance React.js frontend development, responsive websites, and Meta/Google Ads campaigns.',
+      url: 'https://www.upwork.com/freelancers/~01de3b77f57e70063d',
+      accentColor: '#14A800'
+    }
+  ] as ProfessionalProfile[],
 
   achievements: [
     {
@@ -695,7 +768,122 @@ export const portfolioData = {
       resultsSummary:
         'Successfully created, configured, and monitored Google Search Ads campaigns for educational course promotion. Actual available campaign data only is reported — numeric Google Ads figures or unverified conversions are not invented.'
     }
-  ] as DigitalMarketingProject[]
+  ] as DigitalMarketingProject[],
+
+  resumeTracks: {
+    frontend: {
+      id: 'frontend' as const,
+      filename: 'Anamika_Pandey_Frontend_Developer_Resume.pdf',
+      roleTitle: 'Frontend Developer',
+      headline: 'Frontend Developer | React.js | JavaScript (ES6+) | Tailwind CSS | Responsive Web Design',
+      summary:
+        'Frontend Developer with practical experience in React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, TypeScript, and responsive web development. Experienced in building production client websites, modular component architectures, REST API integrations, Firebase-backed web workflows, and cross-platform mobile interfaces.',
+      skillGroups: [
+        {
+          label: 'Frontend Development',
+          items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'Tailwind CSS', 'TypeScript (Basic)', 'Vite', 'Framer Motion', 'Responsive Web Design']
+        },
+        {
+          label: 'Mobile, Backend & Database',
+          items: ['React Native', 'Expo', 'Firebase', 'REST APIs', 'SQL']
+        },
+        {
+          label: 'Tools & Platforms',
+          items: ['VS Code', 'Git', 'GitHub', 'Postman', 'Figma', 'Vercel', 'Netlify', 'UI/UX Fundamentals']
+        }
+      ],
+      experienceOverrides: {
+        'Headway Institute & Coaching Centre': {
+          role: 'Client Website Developer',
+          technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Firebase'],
+          bullets: [
+            'Designed and developed a responsive educational website across Courses, Admissions, Gallery, and Contact pages',
+            'Created admission enquiry forms and student enquiry workflows backed by Firebase services',
+            'Added WhatsApp enquiry and direct call functionality with responsive layouts across mobile, tablet, and desktop'
+          ]
+        },
+        'NeoFound Technologies': {
+          role: 'Client Website Developer',
+          technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
+          bullets: [
+            'Engineered a multi-section corporate web platform covering IT Solutions, Business Automation, and corporate service pages',
+            'Built interactive analytics UI widgets and a category-filtered Insights blog section',
+            'Optimized frontend performance, responsive cross-device layouts, and client contact workflows'
+          ]
+        }
+      },
+      projectOverrides: {
+        'NeoFound Technologies': {
+          description:
+            'A multi-section corporate web application built with React.js, TypeScript, Tailwind CSS, Framer Motion, and Vite featuring interactive analytics UI widgets and a category-filtered Insights blog.'
+        }
+      }
+    },
+    digitalMarketing: {
+      id: 'digital-marketing' as const,
+      filename: 'Anamika_Pandey_Digital_Marketing_Resume.pdf',
+      roleTitle: 'Digital Marketing Specialist',
+      headline: 'Digital Marketing Specialist | Meta Ads | Facebook & Instagram Ads | Google Search Ads | Lead Generation',
+      summary:
+        'Digital Marketing Specialist with hands-on experience independently creating, managing, and analyzing Meta Ads (Facebook and Instagram) and Google Search Ads campaigns. Skilled in social media marketing, paid advertising campaigns, lead generation, WhatsApp messaging campaigns, audience and location targeting, budget management, ad creative design, and campaign optimization.',
+      skillGroups: [
+        {
+          label: 'Paid Advertising & Social Media',
+          items: [
+            'Meta Ads Management',
+            'Facebook Ads',
+            'Instagram Ads',
+            'Google Ads (Search Campaigns)',
+            'WhatsApp Business Ads',
+            'Social Media Marketing',
+            'Paid Advertising Campaigns'
+          ]
+        },
+        {
+          label: 'Targeting, Strategy & Growth',
+          items: [
+            'Lead Generation',
+            'WhatsApp Messaging Campaigns',
+            'Audience Targeting',
+            'Geographic Location Targeting',
+            'Keyword Targeting',
+            'Educational Course Promotion',
+            'Business Growth Strategies'
+          ]
+        },
+        {
+          label: 'Optimization, Analytics & Tools',
+          items: [
+            'Campaign Optimization',
+            'Budget Management',
+            'Ad Creative Management',
+            'Performance Analysis (CTR, CPC, Impressions, Reach, Clicks, Ad Spend)',
+            'Canva',
+            'Excel'
+          ]
+        }
+      ],
+      experience: [
+        {
+          role: 'Digital Marketing Executive',
+          company: 'Headway Institute & Coaching Centre',
+          period: 'June 2026 – Present',
+          location: 'Bahadurgarh, Haryana',
+          type: 'Client Project',
+          website: 'https://www.headwayinstitute.co.in/',
+          bullets: [
+            'Independently created and managed Meta Ads campaigns across Facebook and Instagram advertising placements',
+            'Created and managed lead generation and WhatsApp messaging campaigns to drive student enquiries',
+            'Planned audience targeting and geographic location targeting for educational course promotion',
+            'Managed campaign budgets and designed promotional advertising creatives using Canva',
+            'Created and managed Google Search Ads campaigns with structured keyword targeting and ad copy',
+            'Monitored impressions, reach, clicks, CTR, CPC, and advertising expenditure, analyzing campaign reports in Excel'
+          ],
+          tools: ['Meta Ads Manager', 'Facebook Ads', 'Instagram Ads', 'Google Ads', 'WhatsApp Business Ads', 'Canva', 'Excel']
+        }
+      ]
+    }
+  }
 };
 
 

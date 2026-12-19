@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GraduationCap, Calendar, MapPin, Award, FileText, X, ExternalLink, Sparkles, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, FileText, X, ExternalLink, Sparkles } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData, EducationItem } from '../data/portfolioData';
 
@@ -111,7 +111,7 @@ const Education: React.FC = () => {
         <div className="flex flex-col items-start text-left mb-16 select-none">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[#A855F7] text-[11px] font-mono font-bold tracking-widest uppercase mb-3">
             <Sparkles size={12} />
-            <span>05 // ACADEMICS</span>
+            <span>07 // ACADEMICS</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--fg)] tracking-tight">
             Education Journey

@@ -159,7 +159,7 @@ const Contact: React.FC = () => {
         <div className="flex flex-col items-start text-left mb-16 select-none">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A855F7]/10 border border-[#A855F7]/25 text-[#A855F7] text-[11px] font-mono font-bold tracking-widest uppercase mb-3">
             <Sparkles size={12} />
-            <span>07 // GET IN TOUCH</span>
+            <span>10 // GET IN TOUCH</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[var(--fg)] tracking-tight">
             Let's build something together.

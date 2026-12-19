@@ -1,5 +1,5 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, useLocation, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import CustomCursor from './components/CustomCursor';
 import GridBackground from './components/GridBackground';
@@ -10,10 +10,12 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import DigitalMarketingProjects from './components/DigitalMarketingProjects';
-import Education from './components/Education';
+import ResumeSection from './components/ResumeSection';
 import Certificates from './components/Certificates';
-import Contact from './components/Contact';
+import Education from './components/Education';
 import GithubStats from './components/GithubStats';
+import ProfessionalProfiles from './components/ProfessionalProfiles';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import { portfolioData } from './data/portfolioData';
@@ -26,7 +28,6 @@ const AppContent: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('home');
 
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -78,7 +79,7 @@ const AppContent: React.FC = () => {
 
   // Section observer to update active section in Navbar
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'digital-marketing-projects', 'certifications', 'education', 'github-stats', 'contact'];
+    const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'digital-marketing-projects', 'resumes', 'certifications', 'education', 'github-stats', 'profiles', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 200;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -160,11 +161,15 @@ const AppContent: React.FC = () => {
 
         <DigitalMarketingProjects />
 
+        <ResumeSection />
+
         <Certificates />
 
         <Education />
 
         <GithubStats />
+
+        <ProfessionalProfiles />
 
         <Contact />
       </main>

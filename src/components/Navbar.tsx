@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, FileDown, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Sun, Moon, FileDown, ArrowUpRight, ChevronDown, Code2, Megaphone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { generateResumePDF } from '../utils/resumeGenerator';
+import {
+  downloadFrontendResumePDF,
+  downloadDigitalMarketingResumePDF,
+} from '../utils/resumeGenerator';
 
 interface NavbarProps {
   activeSection: string;
@@ -13,7 +16,9 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [downloadingResume, setDownloadingResume] = useState(false);
+  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
+  const [downloadingTrack, setDownloadingTrack] = useState<'frontend' | 'marketing' | null>(null);
+  const resumeMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,21 +28,41 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(event.target as Node)) {
+        setResumeMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const navLinks = [
     { id: 'about', name: 'About' },
     { id: 'skills', name: 'Skills' },
     { id: 'experience', name: 'Experience' },
     { id: 'projects', name: 'Projects' },
     { id: 'digital-marketing-projects', name: 'Marketing' },
+    { id: 'resumes', name: 'Resumes' },
     { id: 'certifications', name: 'Certificates' },
     { id: 'education', name: 'Education' },
+    { id: 'profiles', name: 'Profiles' },
     { id: 'contact', name: 'Contact' },
   ];
 
-  const handleDownloadResume = () => {
-    setDownloadingResume(true);
-    generateResumePDF('modern');
-    setTimeout(() => setDownloadingResume(false), 1200);
+  const handleDownloadFrontend = async () => {
+    setDownloadingTrack('frontend');
+    setResumeMenuOpen(false);
+    await downloadFrontendResumePDF();
+    setTimeout(() => setDownloadingTrack(null), 900);
+  };
+
+  const handleDownloadMarketing = async () => {
+    setDownloadingTrack('marketing');
+    setResumeMenuOpen(false);
+    await downloadDigitalMarketingResumePDF();
+    setTimeout(() => setDownloadingTrack(null), 900);
   };
 
   const handleLinkClick = (id: string) => {
@@ -58,7 +83,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
           {/* Logo */}
           <button
             onClick={() => handleLinkClick('home')}
-            className="group flex items-center gap-2 text-left focus:outline-none"
+            className="group flex items-center gap-2 text-left focus:outline-none shrink-0"
             aria-label="Back to Home"
           >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#A855F7] to-[#06B6D4] flex items-center justify-center text-white font-black text-sm shadow-md shadow-[#A855F7]/30 group-hover:scale-105 transition-transform">
@@ -75,14 +100,14 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
           </button>
 
           {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-1 bg-white/[0.03] dark:bg-black/20 px-3 py-1.5 rounded-full border border-white/[0.04]">
+          <div className="hidden xl:flex items-center gap-0.5 bg-white/[0.03] dark:bg-black/20 px-2.5 py-1.5 rounded-full border border-white/[0.04]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleLinkClick(link.id)}
-                  className={`relative text-xs font-semibold tracking-wide transition-all px-2.5 xl:px-3.5 py-1.5 rounded-full focus:outline-none select-none ${
+                  className={`relative text-[11px] xl:text-xs font-semibold tracking-wide transition-all px-2 xl:px-2.5 py-1.5 rounded-full focus:outline-none select-none whitespace-nowrap ${
                     isActive ? 'text-white font-bold' : 'text-[var(--text-muted)] hover:text-[var(--fg)]'
                   }`}
                 >
@@ -100,7 +125,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
           </div>
 
           {/* Right Action Tools */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -110,30 +135,89 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
               {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
             </button>
 
-            {/* Resume Button */}
-            <button
-              onClick={handleDownloadResume}
-              disabled={downloadingResume}
-              className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#A855F7] to-[#06B6D4] text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md shadow-[#A855F7]/25 hover:shadow-lg hover:shadow-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none"
-            >
-              <FileDown size={13} className={downloadingResume ? 'animate-bounce' : 'group-hover:-translate-y-0.5 transition-transform'} />
-              <span>{downloadingResume ? 'Generating...' : 'Resume'}</span>
-            </button>
-          </div>
+            {/* Dual Resume Selector Dropdown */}
+            <div className="hidden sm:block relative" ref={resumeMenuRef}>
+              <button
+                type="button"
+                onClick={() => setResumeMenuOpen((prev) => !prev)}
+                className="group relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#A855F7] to-[#06B6D4] text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md shadow-[#A855F7]/25 hover:shadow-lg hover:shadow-[#A855F7]/40 hover:scale-[1.02] active:scale-95 focus:outline-none cursor-pointer"
+                aria-expanded={resumeMenuOpen}
+                aria-haspopup="menu"
+              >
+                <FileDown size={13} className={downloadingTrack ? 'animate-bounce' : ''} />
+                <span>{downloadingTrack ? 'Generating...' : 'Resumes'}</span>
+                <ChevronDown
+                  size={13}
+                  className={`transition-transform duration-200 ${resumeMenuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
 
-          {/* Mobile menu triggers */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-lighter)]/60 text-[var(--fg)] focus:outline-none"
-              aria-label="Toggle Theme"
-            >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
-            </button>
+              <AnimatePresence>
+                {resumeMenuOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.18 }}
+                    role="menu"
+                    className="absolute right-0 mt-2.5 w-72 rounded-2xl bg-[var(--surface)]/95 backdrop-blur-2xl border border-[var(--border)] shadow-2xl p-2 z-[120] text-left"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleDownloadFrontend}
+                      className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#06B6D4]/10 text-[var(--fg)] transition-colors cursor-pointer"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#06B6D4]/15 text-[#06B6D4] flex items-center justify-center shrink-0">
+                        <Code2 size={15} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-xs font-bold block">Frontend Developer Resume</span>
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] block truncate">
+                          Download Technical PDF
+                        </span>
+                      </div>
+                    </button>
 
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleDownloadMarketing}
+                      className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#A855F7]/10 text-[var(--fg)] transition-colors cursor-pointer"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#A855F7]/15 text-[#A855F7] flex items-center justify-center shrink-0">
+                        <Megaphone size={15} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-xs font-bold block">Digital Marketing Resume</span>
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] block truncate">
+                          Download Marketing PDF
+                        </span>
+                      </div>
+                    </button>
+
+                    <div className="mt-1 pt-1 border-t border-[var(--border)]">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setResumeMenuOpen(false);
+                          handleLinkClick('resumes');
+                        }}
+                        className="w-full text-center py-2 rounded-xl text-[11px] font-mono font-semibold text-[#06B6D4] hover:bg-[var(--surface-lighter)] transition-colors cursor-pointer"
+                      >
+                        Compare &amp; Preview Both Resumes →
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Mobile / Tablet Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-lighter)]/60 text-[var(--fg)] focus:outline-none"
+              className="xl:hidden p-2 rounded-xl border border-[var(--border)] bg-[var(--surface-lighter)]/60 text-[var(--fg)] focus:outline-none"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -142,7 +226,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
         </nav>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Tablet Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -150,7 +234,7 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden mx-4 my-2 p-5 rounded-3xl bg-[var(--surface)]/95 backdrop-blur-2xl border border-[var(--border)] shadow-2xl flex flex-col gap-2 z-[99]"
+            className="xl:hidden mx-4 my-2 p-5 rounded-3xl bg-[var(--surface)]/95 backdrop-blur-2xl border border-[var(--border)] shadow-2xl flex flex-col gap-2 z-[99] max-h-[82vh] overflow-y-auto"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
@@ -174,12 +258,30 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick, theme, toggl
 
             <div className="pt-3 mt-2 border-t border-[var(--border)] flex flex-col gap-2">
               <button
-                onClick={handleDownloadResume}
-                disabled={downloadingResume}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-[#A855F7] to-[#06B6D4] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#A855F7]/25"
+                type="button"
+                onClick={handleDownloadFrontend}
+                disabled={downloadingTrack === 'frontend'}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-[#06B6D4] to-[#2563EB] text-white font-bold text-xs tracking-wide shadow-lg shadow-[#06B6D4]/25"
               >
-                <FileDown size={14} />
-                <span>{downloadingResume ? 'Generating PDF...' : 'Download Resume'}</span>
+                <Code2 size={14} />
+                <span>
+                  {downloadingTrack === 'frontend'
+                    ? 'Generating Frontend PDF...'
+                    : 'Download Frontend Developer Resume'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadMarketing}
+                disabled={downloadingTrack === 'marketing'}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-[#A855F7] to-[#EC4899] text-white font-bold text-xs tracking-wide shadow-lg shadow-[#A855F7]/25"
+              >
+                <Megaphone size={14} />
+                <span>
+                  {downloadingTrack === 'marketing'
+                    ? 'Generating Marketing PDF...'
+                    : 'Download Digital Marketing Resume'}
+                </span>
               </button>
             </div>
           </motion.div>

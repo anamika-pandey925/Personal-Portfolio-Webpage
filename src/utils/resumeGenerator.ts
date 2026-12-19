@@ -8,31 +8,62 @@ const MARGIN_TOP = 13;
 const MARGIN_BOTTOM = 12;
 const CONTENT_W = PAGE_W - MARGIN_X * 2;
 
-const COLOR_NAVY: [number, number, number] = [30, 58, 138];
-const COLOR_DARK: [number, number, number] = [15, 23, 42];
-const COLOR_BODY: [number, number, number] = [30, 41, 59];
-const COLOR_MUTED: [number, number, number] = [71, 85, 105];
-const COLOR_LINK: [number, number, number] = [2, 132, 199];
-const COLOR_RULE: [number, number, number] = [203, 213, 225];
+type RGB = [number, number, number];
 
-const sanitizePdfText = (text: string): string => text.replace(/₹/g, 'INR ');
+const COLOR_NAVY: RGB = [30, 58, 138];
+const COLOR_PLUM: RGB = [109, 40, 217];
+const COLOR_DARK: RGB = [15, 23, 42];
+const COLOR_BODY: RGB = [30, 41, 59];
+const COLOR_MUTED: RGB = [71, 85, 105];
+const COLOR_LINK: RGB = [2, 132, 199];
+const COLOR_RULE: RGB = [203, 213, 225];
 
-export const buildResumePDFDocument = (): jsPDF => {
+export const FRONTEND_RESUME_FILENAME = 'Anamika_Pandey_Frontend_Developer_Resume.pdf';
+export const DIGITAL_MARKETING_RESUME_FILENAME = 'Anamika_Pandey_Digital_Marketing_Resume.pdf';
+
+const sanitizePdfText = (text: string): string =>
+  text
+    .replace(/₹/g, 'INR ')
+    .replace(/[–—]/g, '-')
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/•/g, '-');
+
+interface PdfWriter {
+  pdf: jsPDF;
+  getY: () => number;
+  addY: (delta: number) => void;
+  ensureSpace: (neededMm: number) => void;
+  drawHeader: (titleName: string, subtitle: string, links: { label: string; url?: string }[]) => void;
+  drawSectionHeader: (title: string) => void;
+  drawWrappedText: (
+    text: string,
+    x: number,
+    maxW: number,
+    fontSize: number,
+    color: RGB,
+    fontStyle?: 'normal' | 'bold',
+    lineHeightMm?: number
+  ) => void;
+  drawTwoColRow: (
+    leftText: string,
+    rightText: string,
+    options?: {
+      leftFontSize?: number;
+      rightFontSize?: number;
+      leftColor?: RGB;
+      rightColor?: RGB;
+      leftStyle?: 'normal' | 'bold';
+      rightLinkUrl?: string;
+      lineHeightMm?: number;
+    }
+  ) => void;
+  drawSkillGroups: (groups: { label: string; items: string[] }[]) => void;
+  drawEducationSection: () => void;
+}
+
+const createPdfWriter = (accentColor: RGB): PdfWriter => {
   const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-  const {
-    name,
-    headline,
-    contact,
-    socialLinks,
-    skills,
-    internships,
-    projects,
-    digitalMarketingProjects,
-    certificates,
-    achievements,
-    education,
-  } = portfolioData;
-
   let y = MARGIN_TOP;
 
   const ensureSpace = (neededMm: number) => {
@@ -42,28 +73,14 @@ export const buildResumePDFDocument = (): jsPDF => {
     }
   };
 
-  const drawSectionHeader = (title: string) => {
-    ensureSpace(10);
-    y += 1.8;
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(9.8);
-    pdf.setTextColor(...COLOR_NAVY);
-    pdf.text(title.toUpperCase(), MARGIN_X, y);
-    y += 1.3;
-    pdf.setDrawColor(...COLOR_NAVY);
-    pdf.setLineWidth(0.45);
-    pdf.line(MARGIN_X, y, PAGE_W - MARGIN_X, y);
-    y += 3.8;
-  };
-
   const drawWrappedText = (
     text: string,
     x: number,
     maxW: number,
     fontSize: number,
-    color: [number, number, number],
+    color: RGB,
     fontStyle: 'normal' | 'bold' = 'normal',
-    lineHeightMm = 3.7
+    lineHeightMm = 3.8
   ) => {
     const cleanText = sanitizePdfText(text);
     pdf.setFont('helvetica', fontStyle);
@@ -71,21 +88,45 @@ export const buildResumePDFDocument = (): jsPDF => {
     pdf.setTextColor(...color);
     const lines = pdf.splitTextToSize(cleanText, maxW) as string[];
     for (const line of lines) {
-      ensureSpace(lineHeightMm + 1);
+      ensureSpace(lineHeightMm + 0.8);
       pdf.text(line, x, y);
       y += lineHeightMm;
     }
   };
 
-  const drawInlineLinksRow = (items: { label: string; url?: string }[]) => {
+  const drawSectionHeader = (title: string) => {
+    ensureSpace(11);
+    y += 1.8;
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9.8);
+    pdf.setTextColor(...accentColor);
+    pdf.text(sanitizePdfText(title).toUpperCase(), MARGIN_X, y);
+    y += 1.4;
+    pdf.setDrawColor(...accentColor);
+    pdf.setLineWidth(0.45);
+    pdf.line(MARGIN_X, y, PAGE_W - MARGIN_X, y);
+    y += 3.9;
+  };
+
+  const drawHeader = (titleName: string, subtitle: string, links: { label: string; url?: string }[]) => {
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(18.5);
+    pdf.setTextColor(...accentColor);
+    pdf.text(sanitizePdfText(titleName), MARGIN_X, y);
+    y += 5.4;
+
+    drawWrappedText(subtitle, MARGIN_X, CONTENT_W, 9.2, COLOR_DARK, 'bold', 4.1);
+    y += 0.3;
+
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(8.2);
     let cursorX = MARGIN_X;
-    const rowHeight = 3.8;
+    const rowHeight = 3.9;
 
-    items.forEach((item, idx) => {
-      const sepText = idx < items.length - 1 ? '  |  ' : '';
-      const labelW = pdf.getTextWidth(item.label);
+    links.forEach((item, idx) => {
+      const cleanLabel = sanitizePdfText(item.label);
+      const sepText = idx < links.length - 1 ? '  |  ' : '';
+      const labelW = pdf.getTextWidth(cleanLabel);
       const sepW = sepText ? pdf.getTextWidth(sepText) : 0;
 
       if (cursorX + labelW > PAGE_W - MARGIN_X) {
@@ -95,10 +136,10 @@ export const buildResumePDFDocument = (): jsPDF => {
 
       if (item.url) {
         pdf.setTextColor(...COLOR_LINK);
-        pdf.textWithLink(item.label, cursorX, y, { url: item.url });
+        pdf.textWithLink(cleanLabel, cursorX, y, { url: item.url });
       } else {
         pdf.setTextColor(...COLOR_MUTED);
-        pdf.text(item.label, cursorX, y);
+        pdf.text(cleanLabel, cursorX, y);
       }
       cursorX += labelW;
 
@@ -108,120 +149,200 @@ export const buildResumePDFDocument = (): jsPDF => {
         cursorX += sepW;
       }
     });
-    y += 4.2;
+    y += 4.3;
   };
 
-  // ── HEADER ──────────────────────────────────────────────────────────────────
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(18.5);
-  pdf.setTextColor(...COLOR_NAVY);
-  pdf.text(name, MARGIN_X, y);
-  y += 5.2;
+  const drawTwoColRow = (
+    leftText: string,
+    rightText: string,
+    options?: {
+      leftFontSize?: number;
+      rightFontSize?: number;
+      leftColor?: RGB;
+      rightColor?: RGB;
+      leftStyle?: 'normal' | 'bold';
+      rightLinkUrl?: string;
+      lineHeightMm?: number;
+    }
+  ) => {
+    const leftFontSize = options?.leftFontSize ?? 9;
+    const rightFontSize = options?.rightFontSize ?? 8.1;
+    const leftColor = options?.leftColor ?? COLOR_DARK;
+    const rightColor = options?.rightColor ?? COLOR_MUTED;
+    const leftStyle = options?.leftStyle ?? 'bold';
+    const lineHeightMm = options?.lineHeightMm ?? 3.7;
 
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(9.2);
-  pdf.setTextColor(...COLOR_DARK);
-  pdf.text(headline, MARGIN_X, y);
-  y += 4.3;
+    const cleanLeft = sanitizePdfText(leftText);
+    const cleanRight = sanitizePdfText(rightText);
 
-  drawInlineLinksRow([
+    pdf.setFont('helvetica', options?.rightLinkUrl ? 'bold' : 'normal');
+    pdf.setFontSize(rightFontSize);
+    const rightW = cleanRight ? pdf.getTextWidth(cleanRight) : 0;
+    const maxLeftW = cleanRight ? Math.max(40, CONTENT_W - rightW - 5) : CONTENT_W;
+
+    pdf.setFont('helvetica', leftStyle);
+    pdf.setFontSize(leftFontSize);
+    const leftLines = pdf.splitTextToSize(cleanLeft, maxLeftW) as string[];
+
+    ensureSpace(Math.max(1, leftLines.length) * lineHeightMm + 1);
+
+    if (cleanRight) {
+      pdf.setFont('helvetica', options?.rightLinkUrl ? 'bold' : 'normal');
+      pdf.setFontSize(rightFontSize);
+      pdf.setTextColor(...rightColor);
+      if (options?.rightLinkUrl) {
+        pdf.textWithLink(cleanRight, PAGE_W - MARGIN_X - rightW, y, { url: options.rightLinkUrl });
+      } else {
+        pdf.text(cleanRight, PAGE_W - MARGIN_X - rightW, y);
+      }
+    }
+
+    pdf.setFont('helvetica', leftStyle);
+    pdf.setFontSize(leftFontSize);
+    pdf.setTextColor(...leftColor);
+    leftLines.forEach((line) => {
+      ensureSpace(lineHeightMm + 0.8);
+      pdf.text(line, MARGIN_X, y);
+      y += lineHeightMm;
+    });
+  };
+
+  const drawSkillGroups = (groups: { label: string; items: string[] }[]) => {
+    for (const group of groups) {
+      const itemsText = sanitizePdfText(group.items.join(', '));
+      if (!itemsText) continue;
+
+      const labelText = sanitizePdfText(`${group.label}:`);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8.4);
+      const labelW = pdf.getTextWidth(labelText) + 1.5;
+
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8.4);
+      const firstLineMaxW = CONTENT_W - labelW;
+      const wrapped = pdf.splitTextToSize(itemsText, firstLineMaxW) as string[];
+
+      ensureSpace(wrapped.length * 3.7 + 1);
+
+      pdf.setFont('helvetica', 'bold');
+      pdf.setTextColor(...COLOR_DARK);
+      pdf.text(labelText, MARGIN_X, y);
+
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(...COLOR_BODY);
+
+      // First line sits beside label; remaining text wraps cleanly across full CONTENT_W
+      if (wrapped.length > 0) {
+        pdf.text(wrapped[0], MARGIN_X + labelW, y);
+        y += 3.7;
+      }
+      if (wrapped.length > 1) {
+        const remainingText = wrapped.slice(1).join(' ');
+        const fullLines = pdf.splitTextToSize(remainingText, CONTENT_W) as string[];
+        for (const line of fullLines) {
+          ensureSpace(4.2);
+          pdf.text(line, MARGIN_X, y);
+          y += 3.7;
+        }
+      }
+      y += 0.5;
+    }
+  };
+
+  const drawEducationSection = () => {
+    for (const edu of portfolioData.education) {
+      ensureSpace(9);
+      drawTwoColRow(edu.degree, edu.period, {
+        leftFontSize: 8.7,
+        rightFontSize: 8.1,
+        leftColor: COLOR_DARK,
+        rightColor: COLOR_MUTED,
+        leftStyle: 'bold',
+        lineHeightMm: 3.6,
+      });
+
+      const subLine = `${edu.institution}  |  ${edu.location}${edu.cgpa ? `  |  CGPA: ${edu.cgpa}` : ''}`;
+      drawWrappedText(subLine, MARGIN_X, CONTENT_W, 8.1, COLOR_BODY, 'normal', 3.6);
+      y += 0.8;
+    }
+  };
+
+  return {
+    pdf,
+    getY: () => y,
+    addY: (delta: number) => {
+      y += delta;
+    },
+    ensureSpace,
+    drawHeader,
+    drawSectionHeader,
+    drawWrappedText,
+    drawTwoColRow,
+    drawSkillGroups,
+    drawEducationSection,
+  };
+};
+
+/**
+ * Resume 1: Frontend Developer Resume (Strictly Frontend & Technical Only)
+ * Zero digital marketing services, Meta Ads, Facebook/Instagram Ads, Google Ads, or campaign metrics.
+ */
+export const buildFrontendResumePDF = (): jsPDF => {
+  const writer = createPdfWriter(COLOR_NAVY);
+  const { name, contact, socialLinks, internships, projects, certificates, achievements, resumeTracks } =
+    portfolioData;
+  const track = resumeTracks.frontend;
+
+  writer.drawHeader(name, track.headline, [
     { label: contact.location },
     { label: contact.phone },
     { label: contact.email, url: `mailto:${contact.email}` },
-    { label: 'Portfolio', url: 'https://anamika-portfolio-navy.vercel.app/' },
-    { label: 'LinkedIn', url: socialLinks.linkedin },
+    { label: 'Portfolio', url: socialLinks.portfolio },
     { label: 'GitHub', url: socialLinks.github },
+    { label: 'LinkedIn', url: socialLinks.linkedin },
   ]);
 
-  // ── 1. PROFESSIONAL SUMMARY ─────────────────────────────────────────────────
-  drawSectionHeader('1. Professional Summary');
-  drawWrappedText(portfolioData.about.bio, MARGIN_X, CONTENT_W, 8.5, COLOR_BODY, 'normal', 3.7);
-  y += 0.6;
+  // 1. Professional Summary
+  writer.drawSectionHeader('1. Professional Summary - Frontend Developer');
+  writer.drawWrappedText(track.summary, MARGIN_X, CONTENT_W, 8.5, COLOR_BODY, 'normal', 3.8);
+  writer.addY(0.8);
 
-  // ── 2. TECHNICAL SKILLS ─────────────────────────────────────────────────────
-  drawSectionHeader('2. Technical Skills');
-  const skillGroups: { label: string; category: string }[] = [
-    { label: 'Frontend Development', category: 'Frontend Development' },
-    { label: 'Digital Marketing', category: 'Digital Marketing' },
-    { label: 'Tools', category: 'Tools' },
-    { label: 'Other Skills', category: 'Other Skills' },
-  ];
+  // 2. Technical Skills
+  writer.drawSectionHeader('2. Technical Skills');
+  writer.drawSkillGroups(track.skillGroups);
 
-  for (const group of skillGroups) {
-    const items = skills
-      .filter((s) => s.category === group.category)
-      .map((s) => s.name)
-      .join(', ');
-    if (!items) continue;
-
-    ensureSpace(5);
-    const labelText = `${group.label}: `;
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.4);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(labelText, MARGIN_X, y);
-    const labelW = pdf.getTextWidth(labelText);
-
-    pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(...COLOR_BODY);
-    const wrapped = pdf.splitTextToSize(items, CONTENT_W - labelW) as string[];
-    wrapped.forEach((line, i) => {
-      if (i > 0) {
-        y += 3.6;
-        ensureSpace(4.2);
-      }
-      pdf.text(line, MARGIN_X + (i === 0 ? labelW : 0), y);
-    });
-    y += 3.9;
-  }
-
-  // ── 3. PROFESSIONAL EXPERIENCE ──────────────────────────────────────────────
-  drawSectionHeader('3. Professional Experience');
+  // 3. Developer Experience & Internships
+  writer.drawSectionHeader('3. Developer Internships & Experience');
   for (const exp of internships) {
-    ensureSpace(14);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(9.2);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(exp.role, MARGIN_X, y);
+    const override =
+      track.experienceOverrides[exp.company as keyof typeof track.experienceOverrides];
 
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.2);
-    pdf.setTextColor(...COLOR_MUTED);
-    const periodW = pdf.getTextWidth(exp.period);
-    pdf.text(exp.period, PAGE_W - MARGIN_X - periodW, y);
-    y += 3.7;
+    const roleTitle = override?.role ?? exp.role;
+    const bullets = override?.bullets ?? exp.responsibilities;
+    const techs = override?.technologies ?? exp.technologies;
 
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.3);
-    pdf.setTextColor(...COLOR_LINK);
-    const metaText = `${exp.company}  |  ${exp.location}  |  ${exp.type}`;
-    pdf.text(metaText, MARGIN_X, y);
-    if (exp.website) {
-      const siteLabel = `  |  ${exp.website}`;
-      const metaW = pdf.getTextWidth(metaText);
-      pdf.textWithLink(siteLabel, MARGIN_X + metaW, y, { url: exp.website });
-    }
-    y += 3.6;
+    writer.ensureSpace(14);
+    writer.drawTwoColRow(roleTitle, exp.period, {
+      leftFontSize: 9.1,
+      rightFontSize: 8.1,
+      leftColor: COLOR_DARK,
+      rightColor: COLOR_MUTED,
+      leftStyle: 'bold',
+      lineHeightMm: 3.7,
+    });
 
-    const bullets =
-      exp.websiteResponsibilities || exp.marketingResponsibilities
-        ? [
-            ...(exp.websiteResponsibilities
-              ? [`Website Development: ${exp.websiteResponsibilities.join('; ')}.`]
-              : []),
-            ...(exp.marketingResponsibilities
-              ? [`Digital Marketing: ${exp.marketingResponsibilities.join('; ')}.`]
-              : []),
-          ]
-        : exp.responsibilities;
+    const metaText = `${exp.company}  |  ${exp.location}  |  ${exp.type}${
+      exp.website ? `  |  ${exp.website}` : ''
+    }`;
+    writer.drawWrappedText(metaText, MARGIN_X, CONTENT_W, 8.2, COLOR_LINK, 'bold', 3.6);
 
     for (const bullet of bullets) {
-      drawWrappedText(`• ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.1, COLOR_BODY, 'normal', 3.5);
+      writer.drawWrappedText(`- ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.1, COLOR_BODY, 'normal', 3.5);
     }
 
-    if (exp.technologies.length > 0) {
-      drawWrappedText(
-        `Technologies & Tools: ${exp.technologies.join(', ')}`,
+    if (techs.length > 0) {
+      writer.drawWrappedText(
+        `Technologies: ${techs.join(', ')}`,
         MARGIN_X + 2,
         CONTENT_W - 2,
         7.8,
@@ -230,137 +351,274 @@ export const buildResumePDFDocument = (): jsPDF => {
         3.4
       );
     }
-    y += 1.3;
+    writer.addY(1.3);
   }
 
-  // ── 4. PROJECTS ─────────────────────────────────────────────────────────────
-  drawSectionHeader('4. Projects');
+  // 4. Frontend Development Projects
+  writer.drawSectionHeader('4. Frontend Development Projects');
   for (const proj of projects) {
-    ensureSpace(12);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.9);
-    pdf.setTextColor(...COLOR_DARK);
-    const titleStr = `${proj.title}${proj.role ? ` (${proj.role})` : proj.subtitle ? ` – ${proj.subtitle}` : ''}`;
-    pdf.text(titleStr, MARGIN_X, y);
+    const projOverride =
+      track.projectOverrides[proj.title as keyof typeof track.projectOverrides];
+    const description = projOverride?.description ?? proj.description;
 
-    const hasLiveSite = proj.live && !proj.live.includes('github.com');
+    const titleStr = `${proj.title}${
+      proj.role ? ` (${proj.role})` : proj.subtitle ? ` - ${proj.subtitle}` : ''
+    }`;
+    const hasLiveSite = Boolean(proj.live && !proj.live.includes('github.com'));
     const linkLabel = hasLiveSite ? 'Live Website' : 'GitHub';
     const linkUrl = hasLiveSite ? proj.live : proj.github;
-    if (linkUrl) {
-      pdf.setFont('helvetica', 'bold');
-      pdf.setFontSize(8);
-      pdf.setTextColor(...COLOR_LINK);
-      const lw = pdf.getTextWidth(linkLabel);
-      pdf.textWithLink(linkLabel, PAGE_W - MARGIN_X - lw, y, { url: linkUrl });
-    }
-    y += 3.5;
+
+    writer.ensureSpace(12);
+    writer.drawTwoColRow(titleStr, linkUrl ? linkLabel : '', {
+      leftFontSize: 8.9,
+      rightFontSize: 8,
+      leftColor: COLOR_DARK,
+      rightColor: COLOR_LINK,
+      leftStyle: 'bold',
+      rightLinkUrl: linkUrl,
+      lineHeightMm: 3.6,
+    });
 
     if (hasLiveSite) {
-      pdf.setFont('helvetica', 'normal');
-      pdf.setFontSize(7.9);
-      pdf.setTextColor(...COLOR_LINK);
-      pdf.textWithLink(proj.live, MARGIN_X + 2, y, { url: proj.live });
-      y += 3.3;
+      writer.pdf.setFont('helvetica', 'normal');
+      writer.pdf.setFontSize(7.9);
+      writer.pdf.setTextColor(...COLOR_LINK);
+      writer.ensureSpace(3.8);
+      writer.pdf.textWithLink(proj.live, MARGIN_X + 2, writer.getY(), { url: proj.live });
+      writer.addY(3.4);
     }
 
-    drawWrappedText(
-      `Tech: ${(proj.technology ?? proj.tech).join(', ')} — ${proj.description}`,
+    writer.drawWrappedText(
+      `Tech: ${(proj.technology ?? proj.tech).join(', ')} - ${description}`,
       MARGIN_X + 2,
       CONTENT_W - 2,
-      8,
+      8.0,
       COLOR_BODY,
       'normal',
-      3.4
+      3.5
     );
-    y += 1;
+    writer.addY(1.0);
   }
 
-  // Digital Marketing Projects within Projects section
-  for (const dm of digitalMarketingProjects) {
-    ensureSpace(11);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.9);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(`${dm.title} (${dm.platforms.join(', ')})`, MARGIN_X, y);
-    y += 3.5;
-    drawWrappedText(dm.resultsSummary, MARGIN_X + 2, CONTENT_W - 2, 8, COLOR_BODY, 'normal', 3.4);
-    y += 1;
-  }
+  // 5. Education
+  writer.drawSectionHeader('5. Education');
+  writer.drawEducationSection();
 
-  // ── 5. EDUCATION ────────────────────────────────────────────────────────────
-  drawSectionHeader('5. Education');
-  for (const edu of education) {
-    ensureSpace(8.5);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.6);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(edu.degree, MARGIN_X, y);
-
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8.1);
-    pdf.setTextColor(...COLOR_MUTED);
-    const pw = pdf.getTextWidth(edu.period);
-    pdf.text(edu.period, PAGE_W - MARGIN_X - pw, y);
-    y += 3.5;
-
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8);
-    pdf.setTextColor(...COLOR_BODY);
-    pdf.text(
-      `${edu.institution}  |  ${edu.location}${edu.cgpa ? `  |  CGPA: ${edu.cgpa}` : ''}`,
-      MARGIN_X,
-      y
-    );
-    y += 4;
-  }
-
-  // ── 6. CERTIFICATIONS & ACHIEVEMENTS ────────────────────────────────────────
-  drawSectionHeader('6. Certifications & Achievements');
+  // 6. Technical Certifications & Achievements (Verified Only)
+  writer.drawSectionHeader('6. Technical Certifications & Achievements');
   for (const cert of certificates) {
-    ensureSpace(6);
-    pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(8.3);
-    pdf.setTextColor(...COLOR_DARK);
-    pdf.text(`• ${cert.title}`, MARGIN_X, y);
-
     const rightText = `${cert.organization} | ${cert.date}`;
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(8);
-    pdf.setTextColor(...COLOR_MUTED);
-    const rw = pdf.getTextWidth(rightText);
-    pdf.text(rightText, PAGE_W - MARGIN_X - rw, y);
-    y += 3.5;
+    writer.drawTwoColRow(`- ${cert.title}`, rightText, {
+      leftFontSize: 8.3,
+      rightFontSize: 7.9,
+      leftColor: COLOR_DARK,
+      rightColor: COLOR_MUTED,
+      leftStyle: 'bold',
+      lineHeightMm: 3.6,
+    });
 
     if (cert.skillsCovered && cert.skillsCovered.length > 0) {
-      drawWrappedText(
+      writer.drawWrappedText(
         `Skills covered: ${cert.skillsCovered.join(', ')}`,
         MARGIN_X + 3,
         CONTENT_W - 3,
         7.8,
         COLOR_MUTED,
         'normal',
-        3.3
+        3.4
       );
     }
   }
 
   for (const ach of achievements) {
-    ensureSpace(5);
-    drawWrappedText(
-      `• Achievement — ${ach.title} (${ach.subtitle}): ${ach.description}`,
+    writer.drawWrappedText(
+      `- Achievement - ${ach.title} (${ach.subtitle}): ${ach.description}`,
       MARGIN_X,
       CONTENT_W,
       7.9,
       COLOR_BODY,
       'normal',
-      3.4
+      3.5
     );
   }
 
-  return pdf;
+  return writer.pdf;
 };
 
-export const generateResumePDF = async (_templateId: string = 'modern'): Promise<void> => {
+/**
+ * Resume 2: Digital Marketing Resume (Strictly Digital Marketing & Paid Campaigns Only)
+ * Zero frontend developer skills, React.js, Angular, JavaScript, HTML, CSS, or software dev projects.
+ */
+export const buildDigitalMarketingResumePDF = (): jsPDF => {
+  const writer = createPdfWriter(COLOR_PLUM);
+  const { name, contact, socialLinks, digitalMarketingProjects, resumeTracks } = portfolioData;
+  const track = resumeTracks.digitalMarketing;
+
+  writer.drawHeader(name, track.headline, [
+    { label: contact.location },
+    { label: contact.phone },
+    { label: contact.email, url: `mailto:${contact.email}` },
+    { label: 'Portfolio', url: socialLinks.portfolio },
+    { label: 'LinkedIn', url: socialLinks.linkedin },
+    { label: 'Upwork', url: socialLinks.upwork },
+    { label: 'Behance', url: socialLinks.behance },
+  ]);
+
+  // 1. Professional Summary
+  writer.drawSectionHeader('1. Professional Summary - Digital Marketing Specialist');
+  writer.drawWrappedText(track.summary, MARGIN_X, CONTENT_W, 8.6, COLOR_BODY, 'normal', 3.9);
+  writer.addY(1.0);
+
+  // 2. Digital Marketing Skills & Core Competencies
+  writer.drawSectionHeader('2. Digital Marketing Skills & Core Competencies');
+  writer.drawSkillGroups(track.skillGroups);
+  writer.addY(0.8);
+
+  // 3. Digital Marketing Experience
+  writer.drawSectionHeader('3. Digital Marketing Experience');
+  for (const exp of track.experience) {
+    writer.ensureSpace(16);
+    writer.drawTwoColRow(exp.role, exp.period, {
+      leftFontSize: 9.2,
+      rightFontSize: 8.1,
+      leftColor: COLOR_DARK,
+      rightColor: COLOR_MUTED,
+      leftStyle: 'bold',
+      lineHeightMm: 3.8,
+    });
+
+    const metaText = `${exp.company}  |  ${exp.location}  |  ${exp.type}${
+      exp.website ? `  |  ${exp.website}` : ''
+    }`;
+    writer.drawWrappedText(metaText, MARGIN_X, CONTENT_W, 8.2, COLOR_LINK, 'bold', 3.7);
+    writer.addY(0.4);
+
+    for (const bullet of exp.bullets) {
+      writer.drawWrappedText(`- ${bullet}`, MARGIN_X + 2, CONTENT_W - 2, 8.2, COLOR_BODY, 'normal', 3.7);
+    }
+
+    writer.drawWrappedText(
+      `Platforms & Tools: ${exp.tools.join(', ')}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      7.9,
+      COLOR_MUTED,
+      'normal',
+      3.5
+    );
+    writer.addY(1.5);
+  }
+
+  // 4. Marketing Projects & Campaign Experience
+  writer.drawSectionHeader('4. Marketing Projects & Campaign Experience');
+  for (const dm of digitalMarketingProjects) {
+    writer.ensureSpace(16);
+    writer.drawTwoColRow(
+      dm.title,
+      dm.reportingPeriod ?? dm.platform,
+      {
+        leftFontSize: 9.0,
+        rightFontSize: 8.0,
+        leftColor: COLOR_DARK,
+        rightColor: COLOR_MUTED,
+        leftStyle: 'bold',
+        lineHeightMm: 3.7,
+      }
+    );
+
+    writer.drawWrappedText(
+      `Client: ${dm.client}  |  Platforms: ${dm.platforms.join(', ')}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      8.0,
+      COLOR_LINK,
+      'bold',
+      3.5
+    );
+
+    writer.drawWrappedText(
+      `- Overview: ${dm.overview}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      8.1,
+      COLOR_BODY,
+      'normal',
+      3.6
+    );
+
+    writer.drawWrappedText(
+      `- Objectives: ${dm.objectives.join(', ')}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      8.0,
+      COLOR_BODY,
+      'normal',
+      3.5
+    );
+
+    for (const resp of dm.responsibilities) {
+      writer.drawWrappedText(`- ${resp}`, MARGIN_X + 2, CONTENT_W - 2, 8.0, COLOR_BODY, 'normal', 3.5);
+    }
+
+    if (dm.metrics && dm.metrics.length > 0) {
+      const metricsLine = dm.metrics.map((m) => `${m.label}: ${m.value}`).join('  |  ');
+      writer.drawWrappedText(
+        `- Verified Campaign Metrics: ${metricsLine}`,
+        MARGIN_X + 2,
+        CONTENT_W - 2,
+        8.1,
+        COLOR_DARK,
+        'bold',
+        3.6
+      );
+    }
+
+    if (dm.trackedKpis && dm.trackedKpis.length > 0) {
+      writer.drawWrappedText(
+        `- Tracked KPIs: ${dm.trackedKpis.join(', ')}`,
+        MARGIN_X + 2,
+        CONTENT_W - 2,
+        8.0,
+        COLOR_BODY,
+        'normal',
+        3.5
+      );
+    }
+
+    writer.drawWrappedText(
+      `- Campaign Summary: ${dm.resultsSummary}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      8.0,
+      COLOR_MUTED,
+      'normal',
+      3.5
+    );
+
+    writer.drawWrappedText(
+      `Marketing Tools: ${dm.tools.join(', ')}`,
+      MARGIN_X + 2,
+      CONTENT_W - 2,
+      7.8,
+      COLOR_MUTED,
+      'normal',
+      3.4
+    );
+    writer.addY(1.6);
+  }
+
+  // 5. Education
+  writer.drawSectionHeader('5. Education');
+  writer.drawEducationSection();
+
+  return writer.pdf;
+};
+
+const triggerResumeDownload = async (
+  builder: () => jsPDF,
+  filename: string,
+  label: string
+): Promise<void> => {
   const toast = document.createElement('div');
   toast.className =
     'fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-2xl border backdrop-blur-xl shadow-2xl bg-indigo-950/95 border-indigo-500/30 text-indigo-200 transition-all duration-300';
@@ -373,15 +631,15 @@ export const generateResumePDF = async (_templateId: string = 'modern'): Promise
       </svg>
     </div>
     <div class="flex flex-col text-left">
-      <span class="text-[9px] uppercase font-black tracking-widest opacity-50">System Action</span>
-      <span class="text-xs font-semibold">Generating ATS resume PDF...</span>
+      <span class="text-[9px] uppercase font-black tracking-widest opacity-50">ATS Resume Builder</span>
+      <span class="text-xs font-semibold">Generating ${label}...</span>
     </div>
   `;
   document.body.appendChild(toast);
 
   try {
-    const pdf = buildResumePDFDocument();
-    pdf.save(`${portfolioData.name.replace(/\s+/g, '_')}_Resume.pdf`);
+    const pdf = builder();
+    pdf.save(filename);
 
     toast.className =
       'fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-2xl border backdrop-blur-xl shadow-2xl bg-emerald-950/95 border-emerald-500/30 text-emerald-200 transition-all duration-300';
@@ -390,8 +648,8 @@ export const generateResumePDF = async (_templateId: string = 'modern'): Promise
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
       </div>
       <div class="flex flex-col text-left">
-        <span class="text-[9px] uppercase font-black tracking-widest opacity-50">System Action</span>
-        <span class="text-xs font-semibold">ATS Resume downloaded successfully!</span>
+        <span class="text-[9px] uppercase font-black tracking-widest opacity-50">Downloaded</span>
+        <span class="text-xs font-semibold">${filename}</span>
       </div>
     `;
     setTimeout(() => toast.remove(), 4000);
@@ -410,4 +668,20 @@ export const generateResumePDF = async (_templateId: string = 'modern'): Promise
     `;
     setTimeout(() => toast.remove(), 5000);
   }
+};
+
+export const downloadFrontendResumePDF = async (): Promise<void> => {
+  await triggerResumeDownload(
+    buildFrontendResumePDF,
+    FRONTEND_RESUME_FILENAME,
+    'Frontend Developer Resume'
+  );
+};
+
+export const downloadDigitalMarketingResumePDF = async (): Promise<void> => {
+  await triggerResumeDownload(
+    buildDigitalMarketingResumePDF,
+    DIGITAL_MARKETING_RESUME_FILENAME,
+    'Digital Marketing Resume'
+  );
 };
