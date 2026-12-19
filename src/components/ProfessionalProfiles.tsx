@@ -10,6 +10,9 @@ import {
   HashnodeIcon,
   DevCommunityIcon,
   UpworkIcon,
+  FacebookIcon,
+  ThreadsIcon,
+  YahooMailIcon,
 } from './SocialIcons';
 
 const ProfilePlatformIcon: React.FC<{ id: ProfessionalProfile['id']; className?: string }> = ({
@@ -29,6 +32,12 @@ const ProfilePlatformIcon: React.FC<{ id: ProfessionalProfile['id']; className?:
       return <DevCommunityIcon size={20} className={className} />;
     case 'upwork':
       return <UpworkIcon size={20} className={className} />;
+    case 'facebook':
+      return <FacebookIcon size={20} className={className} />;
+    case 'threads':
+      return <ThreadsIcon size={20} className={className} />;
+    case 'yahoo':
+      return <YahooMailIcon size={20} className={className} />;
   }
 };
 
@@ -39,6 +48,9 @@ const iconColorClasses: Record<ProfessionalProfile['id'], string> = {
   hashnode: 'bg-[#2962FF]/15 text-[#2962FF] border-[#2962FF]/30 group-hover:bg-[#2962FF] group-hover:text-white group-hover:border-[#2962FF]',
   dev: 'bg-sky-500/15 text-sky-400 border-sky-500/30 group-hover:bg-slate-950 group-hover:text-white group-hover:border-sky-400/50',
   upwork: 'bg-[#14A800]/15 text-[#14A800] border-[#14A800]/30 group-hover:bg-[#14A800] group-hover:text-white group-hover:border-[#14A800]',
+  facebook: 'bg-[#1877F2]/15 text-[#1877F2] border-[#1877F2]/30 group-hover:bg-[#1877F2] group-hover:text-white group-hover:border-[#1877F2]',
+  threads: 'bg-slate-500/15 text-[var(--fg)] border-[var(--border)] group-hover:bg-neutral-900 group-hover:text-white group-hover:border-white/30',
+  yahoo: 'bg-[#6001D2]/15 text-[#8B5CF6] border-[#6001D2]/30 group-hover:bg-[#6001D2] group-hover:text-white group-hover:border-[#6001D2]',
 };
 
 const ProfessionalProfiles: React.FC = () => {
@@ -72,21 +84,23 @@ const ProfessionalProfiles: React.FC = () => {
           </p>
         </div>
 
-        {/* Responsive 6-Profile Grid */}
+        {/* Responsive Profile Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {profiles.map((profile, idx) => (
+          {profiles.map((profile, idx) => {
+            const isMailto = profile.url.startsWith('mailto:');
+            return (
             <motion.a
               key={profile.id}
               href={profile.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isMailto ? undefined : '_blank'}
+              rel={isMailto ? undefined : 'noopener noreferrer'}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.06 }}
               whileHover={{ y: -6 }}
               className="group block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] rounded-3xl"
-              aria-label={`${profile.name} — ${profile.handle} (opens in a new tab)`}
+              aria-label={`${profile.name} — ${profile.handle}${isMailto ? '' : ' (opens in a new tab)'}`}
             >
               <GlassCard className="h-full p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)]/45 hover:bg-[var(--surface)] hover:border-[#A855F7]/45 transition-all duration-300 flex flex-col justify-between text-left relative overflow-hidden">
                 {/* Subtle corner hover glow */}
@@ -129,15 +143,16 @@ const ProfessionalProfiles: React.FC = () => {
 
                 <div className="pt-4 mt-5 border-t border-[var(--border)] flex items-center justify-between text-xs font-semibold">
                   <span className="text-[var(--text-muted)] group-hover:text-[var(--fg)] transition-colors truncate max-w-[80%]">
-                    {profile.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    {profile.url.replace(/^https?:\/\//, '').replace(/^mailto:/, '').replace(/\/$/, '')}
                   </span>
                   <span className="text-[#A855F7] font-mono text-[11px] uppercase tracking-wider shrink-0">
-                    Visit ↗
+                    {isMailto ? 'Email ↗' : 'Visit ↗'}
                   </span>
                 </div>
               </GlassCard>
             </motion.a>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

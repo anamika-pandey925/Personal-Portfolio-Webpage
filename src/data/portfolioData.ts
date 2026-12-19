@@ -72,7 +72,7 @@ export interface CampaignMetric {
 }
 
 export interface ProfessionalProfile {
-  id: 'portfolio' | 'x' | 'behance' | 'hashnode' | 'dev' | 'upwork';
+  id: 'portfolio' | 'x' | 'behance' | 'hashnode' | 'dev' | 'upwork' | 'facebook' | 'threads' | 'yahoo';
   name: string;
   handle: string;
   category: string;
@@ -585,6 +585,7 @@ export const portfolioData = {
 
   contact: {
     email: 'anamika758287@gmail.com',
+    yahooEmail: 'anamikapandey08@yahoo.com',
     phone: '+91 8799735545',
     whatsapp: 'https://wa.me/918799735545',
     whatsappNumber: '+91 8799735545',
@@ -604,7 +605,10 @@ export const portfolioData = {
     behance: 'https://www.behance.net/anamikapandey23',
     hashnode: 'https://hashnode.com/@anamikapandey',
     dev: 'https://dev.to/anamikapandey925',
-    upwork: 'https://www.upwork.com/freelancers/~01de3b77f57e70063d'
+    upwork: 'https://www.upwork.com/freelancers/~01de3b77f57e70063d',
+    facebook: 'https://www.facebook.com/share/1ANbGnEAkv/',
+    threads: 'https://www.threads.com/@buildwithanamika',
+    yahooMail: 'mailto:anamikapandey08@yahoo.com'
   },
 
   professionalProfiles: [
@@ -661,6 +665,33 @@ export const portfolioData = {
       description: 'Available for freelance React.js frontend development, responsive websites, and Meta/Google Ads campaigns.',
       url: 'https://www.upwork.com/freelancers/~01de3b77f57e70063d',
       accentColor: '#14A800'
+    },
+    {
+      id: 'facebook',
+      name: 'Facebook',
+      handle: 'Anamika Pandey',
+      category: 'Social Profile',
+      description: 'Connect on Facebook for digital marketing updates, project announcements, and community engagement.',
+      url: 'https://www.facebook.com/share/1ANbGnEAkv/',
+      accentColor: '#1877F2'
+    },
+    {
+      id: 'threads',
+      name: 'Threads',
+      handle: '@buildwithanamika',
+      category: 'Build in Public',
+      description: 'Short-form thoughts on frontend engineering, UI design tips, and building real-world web products.',
+      url: 'https://www.threads.com/@buildwithanamika',
+      accentColor: '#E2E8F0'
+    },
+    {
+      id: 'yahoo',
+      name: 'Yahoo Mail',
+      handle: 'anamikapandey08@yahoo.com',
+      category: 'Direct Email',
+      description: 'Reach out directly via Yahoo Mail for project inquiries, collaborations, and professional opportunities.',
+      url: 'mailto:anamikapandey08@yahoo.com',
+      accentColor: '#6001D2'
     }
   ] as ProfessionalProfile[],
 

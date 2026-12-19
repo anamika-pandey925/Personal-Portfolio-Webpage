@@ -11,6 +11,9 @@ import {
   HashnodeIcon,
   DevCommunityIcon,
   UpworkIcon,
+  FacebookIcon,
+  ThreadsIcon,
+  YahooMailIcon,
 } from './SocialIcons';
 
 interface FooterProps {
@@ -20,7 +23,7 @@ interface FooterProps {
 const Footer: React.FC<FooterProps> = ({ onScrollTop }) => {
   const { name, role } = portfolioData;
   const { email } = portfolioData.contact;
-  const { linkedin, github, leetcode, instagram, whatsapp, x, behance, hashnode, dev, upwork } = portfolioData.socialLinks;
+  const { linkedin, github, leetcode, instagram, whatsapp, x, behance, hashnode, dev, upwork, facebook, threads, yahooMail } = portfolioData.socialLinks;
   const currentYear = new Date().getFullYear();
 
   return (
@@ -138,6 +141,34 @@ const Footer: React.FC<FooterProps> = ({ onScrollTop }) => {
             title="Upwork"
           >
             <UpworkIcon size={16} />
+          </a>
+          <a 
+            href={facebook} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="p-2.5 rounded-full bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-[#1877F2] transition-all duration-300 shadow-sm hover:scale-110"
+            aria-label="Facebook Profile"
+            title="Facebook"
+          >
+            <FacebookIcon size={16} />
+          </a>
+          <a 
+            href={threads} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="p-2.5 rounded-full bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-neutral-900 transition-all duration-300 shadow-sm hover:scale-110"
+            aria-label="Threads Profile @buildwithanamika"
+            title="Threads (@buildwithanamika)"
+          >
+            <ThreadsIcon size={16} />
+          </a>
+          <a 
+            href={yahooMail} 
+            className="p-2.5 rounded-full bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-[#6001D2] transition-all duration-300 shadow-sm hover:scale-110"
+            aria-label="Yahoo Mail anamikapandey08@yahoo.com"
+            title="Yahoo Mail: anamikapandey08@yahoo.com"
+          >
+            <YahooMailIcon size={16} />
           </a>
           <a 
             href={`mailto:${email}`} 

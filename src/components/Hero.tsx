@@ -15,6 +15,9 @@ import {
   HashnodeIcon,
   DevCommunityIcon,
   UpworkIcon,
+  FacebookIcon,
+  ThreadsIcon,
+  YahooMailIcon,
 } from './SocialIcons';
 
 interface HeroProps {
@@ -279,6 +282,40 @@ const Hero: React.FC<HeroProps> = ({ onProjectsClick, onContactClick }) => {
                   title="Upwork"
                 >
                   <UpworkIcon size={16} />
+                </a>
+
+                {/* Facebook */}
+                <a
+                  href={socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 sm:p-2.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--fg)]/70 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-all duration-300 hover:scale-110 shadow-sm"
+                  aria-label="Facebook Profile"
+                  title="Facebook"
+                >
+                  <FacebookIcon size={16} />
+                </a>
+
+                {/* Threads */}
+                <a
+                  href={socialLinks.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 sm:p-2.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--fg)]/70 hover:text-white hover:bg-neutral-900 hover:border-white/30 transition-all duration-300 hover:scale-110 shadow-sm"
+                  aria-label="Threads Profile @buildwithanamika"
+                  title="Threads (@buildwithanamika)"
+                >
+                  <ThreadsIcon size={16} />
+                </a>
+
+                {/* Yahoo Mail */}
+                <a
+                  href={socialLinks.yahooMail}
+                  className="p-2 sm:p-2.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--fg)]/70 hover:text-white hover:bg-[#6001D2] hover:border-[#6001D2] transition-all duration-300 hover:scale-110 shadow-sm"
+                  aria-label="Yahoo Mail anamikapandey08@yahoo.com"
+                  title="Yahoo Mail: anamikapandey08@yahoo.com"
+                >
+                  <YahooMailIcon size={16} />
                 </a>
               </div>
             </motion.div>

@@ -13,11 +13,14 @@ import {
   HashnodeIcon,
   DevCommunityIcon,
   UpworkIcon,
+  FacebookIcon,
+  ThreadsIcon,
+  YahooMailIcon,
 } from './SocialIcons';
 
 const Contact: React.FC = () => {
-  const { email, phone, location } = portfolioData.contact;
-  const { linkedin, github, leetcode, instagram, instagramHandle, x, behance, hashnode, dev, upwork } = portfolioData.socialLinks;
+  const { email, yahooEmail, phone, location } = portfolioData.contact;
+  const { linkedin, github, leetcode, instagram, instagramHandle, x, behance, hashnode, dev, upwork, facebook, threads, yahooMail } = portfolioData.socialLinks;
   
   const whatsappUrl = "https://wa.me/918799735545?text=Hi%20Anamika%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!";
 
@@ -163,6 +166,21 @@ const Contact: React.FC = () => {
                   <div className="overflow-hidden min-w-0">
                     <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase block">Email Me</span>
                     <p className="text-xs sm:text-sm font-semibold text-[var(--fg)] truncate">{email}</p>
+                  </div>
+                </a>
+
+                {/* Yahoo Mail Item */}
+                <a
+                  href={yahooMail}
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--surface-lighter)]/50 border border-[var(--border)] hover:border-[#6001D2]/40 hover:bg-[var(--surface-lighter)] transition-all group"
+                  aria-label="Yahoo Mail"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#6001D2]/15 text-[#8B5CF6] flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                    <YahooMailIcon size={18} />
+                  </div>
+                  <div className="overflow-hidden min-w-0">
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase block">Yahoo Mail</span>
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--fg)] truncate">{yahooEmail}</p>
                   </div>
                 </a>
 
@@ -319,6 +337,34 @@ const Contact: React.FC = () => {
                     title="Upwork"
                   >
                     <UpworkIcon size={16} />
+                  </a>
+                  <a
+                    href={facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-[#1877F2] transition-all"
+                    aria-label="Facebook"
+                    title="Facebook"
+                  >
+                    <FacebookIcon size={16} />
+                  </a>
+                  <a
+                    href={threads}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-neutral-900 transition-all"
+                    aria-label="Threads"
+                    title="Threads (@buildwithanamika)"
+                  >
+                    <ThreadsIcon size={16} />
+                  </a>
+                  <a
+                    href={yahooMail}
+                    className="p-2.5 rounded-xl bg-[var(--surface-lighter)] text-[var(--fg)] hover:text-white hover:bg-[#6001D2] transition-all"
+                    aria-label="Yahoo Mail"
+                    title="Yahoo Mail: anamikapandey08@yahoo.com"
+                  >
+                    <YahooMailIcon size={16} />
                   </a>
                 </div>
               </div>
