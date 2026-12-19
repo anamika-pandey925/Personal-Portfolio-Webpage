@@ -287,7 +287,7 @@ const ResumeSection: React.FC = () => {
                         <span>Experience</span>
                       </div>
                       <p className="text-xs font-bold text-[var(--fg)]">
-                        Digital Marketing Executive
+                        Executive &amp; 6-Mo Trainer
                       </p>
                     </div>
                     <div className="p-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-lighter)]/45">
@@ -606,6 +606,23 @@ const ResumeSection: React.FC = () => {
                           <strong className="text-slate-900">{e.degree}</strong> — {e.institution} (
                           {e.period}){e.cgpa ? ` | CGPA: ${e.cgpa}` : ''}
                         </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-wider text-purple-800 border-b border-slate-300 pb-1 mb-2">
+                      6. Digital Marketing Course &amp; Training
+                    </h4>
+                    <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                      {digitalMarketing.trainingAndCourses.map((course) => (
+                        <div key={course.title}>
+                          <p>
+                            <strong className="text-slate-900">{course.title}</strong> —{' '}
+                            {course.institution} ({course.duration})
+                          </p>
+                          <p className="text-xs text-slate-600 mt-0.5">{course.details}</p>
+                        </div>
                       ))}
                     </div>
                   </div>

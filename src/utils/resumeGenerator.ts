@@ -611,6 +611,41 @@ export const buildDigitalMarketingResumePDF = (): jsPDF => {
   writer.drawSectionHeader('5. Education');
   writer.drawEducationSection();
 
+  // 6. Digital Marketing Course & Training
+  if (track.trainingAndCourses && track.trainingAndCourses.length > 0) {
+    writer.drawSectionHeader('6. Digital Marketing Course & Training');
+    for (const course of track.trainingAndCourses) {
+      writer.ensureSpace(10);
+      writer.drawTwoColRow(course.title, course.duration, {
+        leftFontSize: 8.8,
+        rightFontSize: 8.1,
+        leftColor: COLOR_DARK,
+        rightColor: COLOR_MUTED,
+        leftStyle: 'bold',
+        lineHeightMm: 3.7,
+      });
+      writer.drawWrappedText(
+        course.institution,
+        MARGIN_X,
+        CONTENT_W,
+        8.1,
+        COLOR_LINK,
+        'bold',
+        3.6
+      );
+      writer.drawWrappedText(
+        course.details,
+        MARGIN_X,
+        CONTENT_W,
+        8.0,
+        COLOR_BODY,
+        'normal',
+        3.5
+      );
+      writer.addY(0.8);
+    }
+  }
+
   return writer.pdf;
 };
 

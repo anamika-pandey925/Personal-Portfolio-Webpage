@@ -911,6 +911,27 @@ export const portfolioData = {
             'Monitored impressions, reach, clicks, CTR, CPC, and advertising expenditure, analyzing campaign reports in Excel'
           ],
           tools: ['Meta Ads Manager', 'Facebook Ads', 'Instagram Ads', 'Google Ads', 'WhatsApp Business Ads', 'Canva', 'Excel']
+        },
+        {
+          role: 'Digital Marketing Trainer',
+          company: 'Sardar Patel Computer Center',
+          period: '6 Months',
+          location: 'Nangloi, New Delhi',
+          type: 'Teaching & Training',
+          bullets: [
+            'Taught and trained students in Digital Marketing over a 6-month tenure at Sardar Patel Computer Center, Nangloi',
+            'Delivered structured classroom sessions and practical hands-on guidance on social media marketing and paid advertising concepts',
+            'Guided learners on campaign setup fundamentals, audience targeting, and practical marketing exercises'
+          ],
+          tools: ['Digital Marketing Training', 'Social Media Marketing', 'Paid Advertising', 'Campaign Fundamentals']
+        }
+      ],
+      trainingAndCourses: [
+        {
+          title: '6-Month Digital Marketing Course',
+          institution: 'Sardar Patel Computer Center, Nangloi',
+          duration: '6 Months',
+          details: 'Completed 6-month Digital Marketing training program covering social media marketing, paid ads fundamentals, lead generation, and campaign strategy.'
         }
       ]
     }
