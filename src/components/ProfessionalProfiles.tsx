@@ -1,8 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Globe, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import GlassCard from './GlassCard';
 import { portfolioData, ProfessionalProfile } from '../data/portfolioData';
+import {
+  PortfolioGlobeIcon,
+  XTwitterIcon,
+  BehanceIcon,
+  HashnodeIcon,
+  DevCommunityIcon,
+  UpworkIcon,
+} from './SocialIcons';
 
 const ProfilePlatformIcon: React.FC<{ id: ProfessionalProfile['id']; className?: string }> = ({
   id,
@@ -10,37 +18,17 @@ const ProfilePlatformIcon: React.FC<{ id: ProfessionalProfile['id']; className?:
 }) => {
   switch (id) {
     case 'portfolio':
-      return <Globe className={className} aria-hidden="true" />;
+      return <PortfolioGlobeIcon size={20} className={className} />;
     case 'x':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      );
+      return <XTwitterIcon size={20} className={className} />;
     case 'behance':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
-        </svg>
-      );
+      return <BehanceIcon size={20} className={className} />;
     case 'hashnode':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M22.351 8.019l-6.37-6.37a5.63 5.63 0 0 0-7.962 0l-6.37 6.37a5.63 5.63 0 0 0 0 7.962l6.37 6.37a5.63 5.63 0 0 0 7.962 0l6.37-6.37a5.63 5.63 0 0 0 0-7.962zM12 15.953a3.953 3.953 0 1 1 0-7.906 3.953 3.953 0 0 1 0 7.906z" />
-        </svg>
-      );
+      return <HashnodeIcon size={20} className={className} />;
     case 'dev':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6v4.36h.58c.37 0 .65-.08.84-.23.21-.17.31-.45.31-.84v-2.22c0-.39-.1-.67-.31-.84zM22 4H2C.9 4 0 4.9 0 6v12c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9.2 13.52c0 .65-.2 1.17-.6 1.54-.4.37-.96.56-1.69.56H4.4V8.38h2.51c.73 0 1.29.18 1.69.55.4.37.6.89.6 1.55v3.04zm5.19-3.6h-2.5v1.34h1.68v1.45h-1.68v1.4h2.5v1.51h-4.1V8.38h4.1v1.54zm4.82 4.35c-.15.56-.5 1.35-1.16 1.35s-1.01-.79-1.16-1.35l-1.39-5.89h1.62l.93 4.39.93-4.39h1.62l-1.39 5.89z" />
-        </svg>
-      );
+      return <DevCommunityIcon size={20} className={className} />;
     case 'upwork':
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
-        </svg>
-      );
+      return <UpworkIcon size={20} className={className} />;
   }
 };
 
